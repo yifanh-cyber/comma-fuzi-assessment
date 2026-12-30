@@ -225,6 +225,13 @@
           s.weak.forEach(function (w) {
             L.push('　　✗ ' + w.point + '（' + w.hint + '）');
             L.push('　　　題目：' + FZA.plain(w.stem));
+            /* 有些題目的題幹會寫「觀察右側地形圖」，圖在 figure 裡。
+               文字版若不帶出來，老師複製走的就是一題看不懂的題目。 */
+            if (w.figure) {
+              FZA.plain(w.figure).split('\n').forEach(function (ln) {
+                if (ln.trim()) L.push('　　　　' + ln);
+              });
+            }
             L.push('　　　孩子選 ' + w.pickedKey + '：' + FZA.plain(w.picked) +
               '　／　正解 ' + w.answerKey + '：' + FZA.plain(w.answer));
             if (!forParent) {

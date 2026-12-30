@@ -169,14 +169,14 @@ window.FZA_BANK['jh-english'] = {
           id: 'jh-english-g7t1e1-q6',
           point: 'these 與 those 的用法',
           hint: '能判斷何時用 these、何時用 those',
-          stem: '選出正確的句子：＿＿＿ are my books. （說話者手上拿著那些書）',
+          stem: '選出正確的句子：＿＿＿ are my books. （說話者手上拿著這些書）',
           figure: '',
           options: ['That', 'This', 'These', 'Those'],
           answer: 2,
           solve: '手上拿著（近處）的複數物品用 These。',
           wrong: {
             '0': {
-              cause: '可能是被括號中文「那些書」的「那」字牽引而選 That，還沒把句中的 are 當成判斷線索；也可能是 this／that／these／those 四個字尚未分成單複數兩組。這個選擇也可能只是沒讀到括號的情境說明。',
+              cause: '可能是 this／that／these／those 四個字還沒分成單複數兩組，只憑「指著某樣東西」的印象挑了 That，還沒把句中的 are 當成判斷線索；也可能是把 books 的複數字尾看漏了。這個選擇也可能只是沒讀到括號的情境說明。',
               ask: '句子裡的 be 動詞是 are，are 配單數還是複數？你選的 That 是單數還是複數？兩邊對得起來嗎？',
               teach: '教「先看 be 動詞再選主詞」的逆推法：看到 are 只能填 These／Those，看到 is 只能填 This／That。做六題給 be 動詞選指示詞的練習，養成先看動詞的習慣。',
               check: '「＿＿ is my pen.（These／This）」正解 This。答對代表能用 be 動詞逆推單複數；若仍選 These，代表指示詞的單複數分組還沒建立，需先做四個字的分組練習。'
@@ -188,7 +188,7 @@ window.FZA_BANK['jh-english'] = {
               check: '請他手上拿著幾枝筆說出「這些是我的筆」，正解 These are my pens. 答對代表近處複數已能處理；若說成 This is my pen，代表數量條件仍會被忽略，需要繼續練 this／these 的對照。'
             },
             '3': {
-              cause: '可能是只讀了中文「那些書」而選 Those，沒讀到括號裡「手上拿著」代表近處；也有可能遠近規則其實知道，但中文的「那些」被習慣性對應到 Those。這個選擇也常見於情境描述被略過的情況。',
+              cause: '可能是沒讀到括號裡「手上拿著」代表近處，只看到句尾是複數就挑了同樣是複數的 Those；也有可能遠近規則其實知道，但 these 與 those 兩個字形相近，一時取錯。這個選擇也常見於情境描述被略過、只憑印象作答的情況。',
               ask: '括號裡說書現在在哪裡，在手上還是在遠方？拿在手上的東西，英文會用 these 還是 those？',
               teach: '說明中文的「這些／那些」不一定對得上英文的遠近，要以實際距離為準。用實物練習：手上拿三本書說 These are my books，放到對面桌上再說 Those are my books，讓他體會差別。',
               check: '請他說出「書放在教室另一端的桌上：那些是我的書」，正解 Those are my books.；接著問同樣的書拿在手上時怎麼說，正解改用 These。兩題都對代表距離能決定用字；若兩題都用 Those，代表仍以中文字面判斷。'
