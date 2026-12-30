@@ -36,8 +36,9 @@
     }
   }
 
+  // 畫到 canvas 之前要同時拔掉 HTML 標籤與題庫的 __畫線__ 標記
   function strip(html) {
-    return String(html).replace(/<br\s*\/?>/g, '　').replace(/<[^>]+>/g, '');
+    return FZA.plain(String(html).replace(/<br\s*\/?>/g, '　').replace(/<[^>]+>/g, ''));
   }
 
   // 中文要逐字量寬換行
@@ -110,7 +111,7 @@
   }
 
   function blockPersona(ctx, y, r, audience) {
-    y = blockTitle(ctx, y, '個性側寫', '孩子自評與家長觀察的平均');
+    y = blockTitle(ctx, y, '個性側寫', '孩子自評與家長觀察分開呈現，未做平均');
 
     r.persona.dims.forEach(function (d) {
       if (ctx) {
@@ -136,6 +137,16 @@
         ctx.fillStyle = C.navy;
         roundRect(ctx, trackX, y, Math.max(12, trackW * d.percent / 100), 12, 6);
         ctx.fill();
+        // 家長觀察另外畫一個空心點，兩邊並列，不合成平均值
+        if (d.parentPercent !== null) {
+          ctx.beginPath();
+          ctx.arc(trackX + trackW * d.parentPercent / 100, y + 6, 10, 0, Math.PI * 2);
+          ctx.fillStyle = C.white;
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = C.soft;
+          ctx.stroke();
+        }
         ctx.beginPath();
         ctx.arc(trackX + trackW * d.percent / 100, y + 6, 11, 0, Math.PI * 2);
         ctx.fillStyle = C.red;
@@ -146,17 +157,27 @@
       }
       y += 12 + 14;
 
-      if (ctx) { ctx.font = font(700, 22); ctx.fillStyle = C.soft; }
-      var lines = wrapLines(measuringCtx(22, 700), d.label, INNER - 130);
-      lines.forEach(function (ln) {
-        if (ctx) ctx.fillText(ln, trackX, y + 22);
-        y += 30;
+      // 孩子自評／家長觀察／雙方差異三段逐行列出
+      var rows = [
+        '孩子自評：' + d.studentLabel,
+        '家長觀察：' + d.parentLabel,
+        '雙方差異：' + (d.gap === null ? '其中一方未填答' : d.gap === 0 ? '一致' : '相差 ' + d.gap + ' 級')
+      ];
+      if (audience === 'teacher') rows.push('建議觀察方向：' + d.watch);
+
+      rows.forEach(function (row) {
+        var isGap = row.indexOf('雙方差異') === 0 && d.gap >= 2;
+        if (ctx) { ctx.font = font(700, 21); ctx.fillStyle = isGap ? C.red : C.soft; }
+        wrapLines(measuringCtx(21, 700), row, INNER - 130).forEach(function (ln) {
+          if (ctx) ctx.fillText(ln, trackX, y + 21);
+          y += 29;
+        });
       });
-      y += 12;
+      y += 14;
     });
 
     if (audience === 'teacher' && r.persona.gaps.length) {
-      var head = '⚠ 孩子自評與家長觀察有落差';
+      var head = '⚠ 以下維度兩邊差距達 2 級以上，第一堂課請直接確認';
       var body = strip(FZA.personaGapNote(r.persona.gaps));
       var lines = wrapLines(measuringCtx(21, 700), body, INNER - 40);
       var h = 24 + 28 + lines.length * 29 + 18;
@@ -181,13 +202,14 @@
   }
 
   function blockTips(ctx, y, r) {
-    y = blockTitle(ctx, y, '給帶班老師的建議', '第一個月照這個方式帶');
+    y = blockTitle(ctx, y, '給帶班老師的建議', '第一堂課的起手方式，之後依實際觀察調整');
 
     r.persona.tips.forEach(function (t) {
       var rows = [
-        { k: '這樣帶', c: C.teal, text: t.dim + '｜' + t.label + '　' + strip(t.teach) },
+        { k: '這樣帶', c: C.teal, text: t.dim + '｜' + t.label + '（' + t.from + '）　' + strip(t.teach) },
         { k: '要避免', c: C.red, text: strip(t.avoid) }
       ];
+      if (t.other) rows.push({ k: '另需確認', c: C.amber, text: strip(t.other) });
       rows.forEach(function (row) {
         var textX = PAD + 20 + 94;
         var maxW = INNER - 40 - 94;
@@ -216,9 +238,36 @@
     return y + 14;
   }
 
+  /* 色階只能用在「有資料」的科目。整科被標成還沒教過的時候 pct 是 null，
+     拿 null 去比大小會一路掉進紅色，看起來像是考很差，所以另外走灰色。 */
+  function pctColor(s) {
+    if (!s.enough) return C.muted;
+    return s.pct >= 60 ? C.ink : s.pct >= 40 ? C.amber : C.red;
+  }
+
+  function textRow(ctx, y, text, size, color, indent) {
+    var lines = wrapLines(measuringCtx(size, 700), text, INNER - (indent || 0));
+    if (ctx) {
+      ctx.font = font(700, size);
+      ctx.fillStyle = color;
+      lines.forEach(function (ln, i) { ctx.fillText(ln, PAD + (indent || 0), y + size + i * (size + 8)); });
+    }
+    return y + lines.length * (size + 8);
+  }
+
   function blockSubjects(ctx, y, r, audience) {
-    y = blockTitle(ctx, y, '各科程度與知識點',
-      '共 ' + r.overall.correct + ' / ' + r.overall.total + ' 題　' + r.overall.pct + '%');
+    y = blockTitle(ctx, y, '各科程度與知識點', r.overall.enough
+      ? '有效作答 ' + r.overall.correct + ' / ' + r.overall.valid + ' 題　' + r.overall.pct + '%'
+      : '沒有可判讀的有效作答');
+
+    // 未教過與自述是猜的要寫在最前面，否則正確率的分母看起來會對不上題數
+    var notes = [];
+    if (r.overall.untaught) notes.push('另有 ' + r.overall.untaught + ' 題標為「學校還沒教過」，未列入正確率計算');
+    if (r.overall.unsure) notes.push('其中 ' + r.overall.unsure + ' 題孩子自述是猜的，列為待確認');
+    if (notes.length) {
+      notes.forEach(function (n) { y = textRow(ctx, y, '※ ' + n, 20, C.muted); });
+      y += 10;
+    }
 
     r.subjects.forEach(function (s) {
       if (ctx) {
@@ -230,10 +279,10 @@
         ctx.fillStyle = C.muted;
         ctx.fillText('　' + s.scopeName, PAD + w, y + 26);
 
-        ctx.font = font(800, 30);
-        ctx.fillStyle = s.pct >= 60 ? C.ink : s.pct >= 40 ? C.amber : C.red;
+        ctx.font = font(800, s.enough ? 30 : 22);
+        ctx.fillStyle = pctColor(s);
         ctx.textAlign = 'right';
-        ctx.fillText(s.correct + ' / ' + s.total, W - PAD, y + 26);
+        ctx.fillText(s.enough ? s.correct + ' / ' + s.valid : '資料不足', W - PAD, y + 26);
         ctx.textAlign = 'left';
       }
       y += 26 + 14;
@@ -242,25 +291,23 @@
         var label = s.level.label;
         ctx.font = font(800, 19);
         var lw = ctx.measureText(label).width + 26;
-        ctx.fillStyle = s.pct >= 60 ? C.ink : s.pct >= 40 ? C.amber : C.red;
+        ctx.fillStyle = pctColor(s);
         roundRect(ctx, PAD, y, lw, 30, 15);
         ctx.fill();
-        ctx.fillStyle = s.pct >= 40 && s.pct < 60 ? '#231703' : C.white;
+        ctx.fillStyle = s.enough && s.pct >= 40 && s.pct < 60 ? '#231703' : C.white;
         ctx.textAlign = 'center';
         ctx.fillText(label, PAD + lw / 2, y + 21);
         ctx.textAlign = 'left';
       }
       y += 30 + 14;
 
-      var scopeLines = wrapLines(measuringCtx(20, 700), '範圍：' + s.units, INNER);
-      if (ctx) {
-        ctx.font = font(700, 20);
-        ctx.fillStyle = C.muted;
-        scopeLines.forEach(function (ln, i) { ctx.fillText(ln, PAD, y + 20 + i * 28); });
+      y = textRow(ctx, y, '範圍：' + s.units, 20, C.muted) + 2;
+      if (s.untaught.length) {
+        y = textRow(ctx, y, '還沒教過：' + s.untaught.length + ' 題（未列入分母）', 20, C.muted) + 2;
       }
-      y += scopeLines.length * 28 + 10;
+      y += 8;
 
-      var planLines = wrapLines(measuringCtx(21, 700), '怎麼處理：' + s.level.plan, INNER - 32);
+      var planLines = wrapLines(measuringCtx(21, 700), '怎麼判讀：' + s.level.plan, INNER - 32);
       var planH = planLines.length * 29 + 24;
       if (ctx) {
         ctx.fillStyle = C.paper;
@@ -276,7 +323,7 @@
         if (ctx) {
           ctx.font = font(800, 20);
           ctx.fillStyle = C.muted;
-          ctx.fillText('要補強的知識點', PAD, y + 18);
+          ctx.fillText('答錯的知識點', PAD, y + 18);
         }
         y += 18 + 14;
 
@@ -291,20 +338,25 @@
             ctx.fillStyle = C.soft;
             lines.forEach(function (ln, i) { ctx.fillText(ln, PAD + 34, y + 22 + i * 30); });
           }
-          y += lines.length * 30 + 6;
+          y += lines.length * 30 + 2;
+          // 寫出孩子實際選了什麼，老師才對得上他當下的想法
+          y = textRow(ctx, y, '孩子選 ' + wk.pickedKey + '：' + strip(wk.picked) +
+            '　／　正解 ' + wk.answerKey + '：' + strip(wk.answer), 19, C.muted, 34) + 8;
         });
-        y += 8;
+        y += 4;
       }
 
+      if (s.unsure.length) {
+        y = textRow(ctx, y, '答對但自述是猜的（待確認）：' +
+          s.unsure.map(function (x) { return x.point; }).join('、'), 21, C.amber) + 10;
+      }
       if (s.strong.length) {
-        var okText = '已掌握：' + s.strong.map(function (x) { return x.point; }).join('、');
-        var okLines = wrapLines(measuringCtx(21, 700), okText, INNER);
-        if (ctx) {
-          ctx.font = font(700, 21);
-          ctx.fillStyle = C.teal;
-          okLines.forEach(function (ln, i) { ctx.fillText(ln, PAD, y + 21 + i * 29); });
-        }
-        y += okLines.length * 29 + 10;
+        y = textRow(ctx, y, '本次答對：' +
+          s.strong.map(function (x) { return x.point; }).join('、'), 21, C.teal) + 10;
+      }
+      if (s.untaught.length) {
+        y = textRow(ctx, y, '標為還沒教過：' +
+          s.untaught.map(function (x) { return x.point; }).join('、'), 21, C.muted) + 10;
       }
 
       if (ctx) { ctx.fillStyle = C.line; ctx.fillRect(PAD, y, INNER, 1); }
@@ -314,12 +366,34 @@
     return y;
   }
 
+  /* 課堂觀察：第一堂課前就要把報告交出去，但課堂觀察本來就還沒發生。
+     這一塊明確標成「第一堂課後更新」，不要讓家長以為已經上過課。 */
+  function blockPending(ctx, y, r, audience) {
+    var text = audience === 'teacher'
+      ? '以上為入班檢測當下的資料。第一堂課後請回填：實際課堂反應、與檢測結果不符之處、以及調整後的帶班方式。'
+      : '以上是入班檢測當下看到的狀況。孩子實際在課堂上的反應，老師會在第一堂課後補充給您，兩邊對照才看得準。';
+    var lines = wrapLines(measuringCtx(21, 700), text, INNER - 56);
+    var h = lines.length * 29 + 72;
+    if (ctx) {
+      ctx.save();
+      ctx.strokeStyle = C.line;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 6]);
+      roundRect(ctx, PAD, y, INNER, h, 12);
+      ctx.stroke();
+      ctx.restore();
+      ctx.font = font(800, 18);
+      ctx.fillStyle = C.muted;
+      ctx.fillText('課堂觀察　第一堂課後更新', PAD + 28, y + 34);
+      ctx.font = font(700, 21);
+      ctx.fillStyle = C.soft;
+      lines.forEach(function (ln, i) { ctx.fillText(ln, PAD + 28, y + 66 + i * 29); });
+    }
+    return y + h + 22;
+  }
+
   function blockVerdict(ctx, y, r, audience) {
     var lines = (audience === 'parent' ? r.persona.verdictParent : r.persona.verdict).map(strip);
-    if (r.weakestSubject && r.subjects.length > 1) {
-      lines.push('第一個月建議把時間優先放在「' + r.weakestSubject.name + '」，那是目前落差最大的一科（' +
-        r.weakestSubject.correct + '/' + r.weakestSubject.total + '）。');
-    }
 
     var wrapped = [];
     lines.forEach(function (t) {
@@ -364,7 +438,7 @@
   function blocks(audience) {
     var list = [blockHeader, blockPersona];
     if (audience === 'teacher') list.push(blockTips);
-    list.push(blockSubjects, blockVerdict, blockFoot);
+    list.push(blockSubjects, blockPending, blockVerdict, blockFoot);
     return list;
   }
 

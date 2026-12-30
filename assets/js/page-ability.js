@@ -17,17 +17,29 @@
 
   function rec(subjectId) {
     if (!session.ability[subjectId]) session.ability[subjectId] = { scopeId: '', answers: {}, doneAt: '' };
+    // flags 記「我不確定，是猜的」與「學校還沒教過」，舊的紀錄沒有這個欄位要補上
+    if (!session.ability[subjectId].flags) session.ability[subjectId].flags = {};
     return session.ability[subjectId];
   }
+
+  function flagOf(r, itemId) { return (r.flags || {})[itemId] || ''; }
 
   function scopeOf(subjectId) {
     var r = session.ability[subjectId];
     return r && r.scopeId ? FZA.bank.scope(subjectId, r.scopeId) : null;
   }
 
+  // 「處理完」= 有作答，或是孩子標了「學校還沒教過」（沒教過的題目不必硬猜）
   function answeredCount(subjectId) {
     var r = session.ability[subjectId];
-    return r ? Object.keys(r.answers || {}).length : 0;
+    if (!r) return 0;
+    var sc = scopeOf(subjectId);
+    if (!sc) return Object.keys(r.answers || {}).length;
+    var n = 0;
+    (sc.items || []).forEach(function (item) {
+      if (r.answers[item.id] !== undefined || flagOf(r, item.id) === 'unseen') n += 1;
+    });
+    return n;
   }
 
   /* ---------------- 第一步：選科目 ---------------- */
@@ -172,11 +184,18 @@
     host.appendChild(tabs);
 
     var card = FZA.el('div', { class: 'card' }, [
-      head(String(quizAt + 1), s.name + '　' + sc.name, sc.units)
+      head(String(quizAt + 1), s.name + '　' + sc.name, sc.units),
+      FZA.el('div', {
+        class: 'notice',
+        text: '不會的題目不用猜。沒把握請按「我不確定，是猜的」，學校還沒上到請按「學校還沒教過」，這樣報告才測得準。'
+      })
     ]);
 
     sc.items.forEach(function (item, qi) {
-      var q = FZA.el('div', { class: 'qcard', id: 'q-' + item.id }, [
+      var flag = flagOf(r, item.id);
+      var unseen = flag === 'unseen';
+
+      var q = FZA.el('div', { class: 'qcard' + (unseen ? ' is-unseen' : ''), id: 'q-' + item.id }, [
         FZA.el('div', { class: 'qcard__no' }, [FZA.el('span', { text: '第 ' + (qi + 1) + ' 題' })]),
         FZA.el('div', { class: 'qcard__stem', html: FZA.rich(item.stem) })
       ]);
@@ -189,10 +208,12 @@
           type: 'button',
           onclick: function () {
             r.answers[item.id] = oi;
+            // 既然選得出答案，就不再是「還沒教過」
+            if (flagOf(r, item.id) === 'unseen') delete r.flags[item.id];
             FZA.store.save(session);
             render();
             var next = sc.items[qi + 1];
-            if (next && r.answers[next.id] === undefined) {
+            if (next && r.answers[next.id] === undefined && flagOf(r, next.id) !== 'unseen') {
               var el = document.getElementById('q-' + next.id);
               if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
@@ -203,6 +224,38 @@
         ]));
       });
       q.appendChild(opts);
+
+      /* 誠實作答鈕。沒有這兩個鈕，猜對會被當成學會、沒教過會被當成不會，
+         報告就會把「學校還沒上到」誤判成「這個知識點落後」。 */
+      function mark(key, label, note) {
+        return FZA.el('button', {
+          class: 'honest' + (flag === key ? ' is-on' : ''),
+          type: 'button',
+          title: note,
+          onclick: function () {
+            if (flagOf(r, item.id) === key) delete r.flags[item.id];
+            else {
+              r.flags[item.id] = key;
+              // 標成沒教過就把答案清掉，避免亂選的那一下被算進成績
+              if (key === 'unseen') delete r.answers[item.id];
+            }
+            FZA.store.save(session);
+            render();
+          }
+        }, [FZA.el('span', { text: label })]);
+      }
+
+      q.appendChild(FZA.el('div', { class: 'honestbar' }, [
+        mark('guess', '我不確定，是猜的', '有選答案但沒把握，報告會標成待確認，不會算成已經學會'),
+        mark('unseen', '學校還沒教過', '這個範圍學校還沒上到，不列入正確率計算'),
+        FZA.el('span', {
+          class: 'honestbar__hint',
+          text: flag === 'guess' ? '已標記：這題會列為待確認'
+            : unseen ? '已標記：不列入正確率計算'
+            : '沒把握或還沒上過，可以在這裡標起來'
+        })
+      ]));
+
       card.appendChild(q);
     });
 
@@ -261,7 +314,12 @@
     var allDone = list.every(function (s) {
       return answeredCount(s.id) === ((scopeOf(s.id) || {}).items || []).length;
     });
+    var curRec = rec(cur.id);
+    var unseenN = Object.keys(curRec.flags || {}).filter(function (k) {
+      return curRec.flags[k] === 'unseen';
+    }).length;
     $('#dock-info').textContent = cur.short + ' ' + got + ' / ' + total +
+      (unseenN ? '（其中 ' + unseenN + ' 題標為還沒教過）' : '') +
       (allDone ? '｜全部作答完畢' : '');
     $('#btn-next').textContent = allDone ? '交卷，看報告 →'
       : (quizAt < list.length - 1 ? '下一科 →' : '還有題目沒作答');

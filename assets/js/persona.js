@@ -24,8 +24,8 @@ window.FZA_PERSONA = {
         {
           max: 3.0,
           label: '會主動開口問，課堂反應快',
-          teach: '可以放手用<b>對話式教學</b>，丟問題讓他推論，甚至讓他當小老師講給同組聽——他講得出來才是真懂。',
-          avoid: '注意他可能問得多但不一定真的卡住，有時是想被看見。要分辨「卡住的問題」與「表演性的問題」，把時間留給前者。'
+          teach: '可以放手用<b>對話式教學</b>，丟問題讓他推論，再<b>請他把解法反過來講給老師聽</b>——講得出來才是真懂。',
+          avoid: '他問得多不代表每一題都真的卡住。先請他<b>說出自己卡在哪一步</b>，再決定要花多少時間，才不會把課堂時間用在已經會的地方。'
         }
       ]
     },
@@ -51,7 +51,7 @@ window.FZA_PERSONA = {
           max: 3.0,
           label: '不弄懂不罷休，耐挫度高',
           teach: '可以給<b>難度拉高的挑戰題</b>當延伸，他吃得下。也適合讓他自己先做完整份再檢討。',
-          avoid: '要幫他<b>踩煞車</b>：這類孩子容易為一題卡到超時，排擠其他進度。約定「超過 X 分鐘就先做記號跳過」。'
+          avoid: '要幫他<b>踩煞車</b>：這類孩子容易為一題卡到超時，排擠其他進度。約定「<b>一題超過 5 分鐘就先做記號跳過</b>，整份寫完再回頭處理」。'
         }
       ]
     },
@@ -256,11 +256,29 @@ window.FZA_PERSONA = {
     return hit;
   }
 
-  function bandOf(dim, score) {
+  function bandOf(dim, idx) {
     for (var i = 0; i < dim.bands.length; i++) {
-      if (score <= dim.bands[i].max) return dim.bands[i];
+      if (idx <= dim.bands[i].max) return dim.bands[i];
     }
     return dim.bands[dim.bands.length - 1];
+  }
+
+  /* 建議觀察方向：親子兩邊的答案本來就不該被平均掉。
+     平均會製造出一個兩邊都沒說過的第三種描述——例如兩邊都選第二個選項
+     （「被稱讚會有動力」「給實質獎勵」），平均完卻變成「自主動機低」。
+     所以這裡改成把兩筆原始答案並列，再告訴老師第一堂課要親自確認什麼。 */
+  function watchOf(dim, s, p) {
+    if (s === null && p === null) return '兩邊都還沒填，第一堂課請直接觀察。';
+    if (s === null) return '孩子這一題沒有填答，目前只有家長的觀察。第一堂課請直接向孩子確認。';
+    if (p === null) return '家長這一題沒有填答，目前只有孩子的自評。可以在第一次聯絡時向家長補問。';
+
+    var gap = Math.abs(s - p);
+    if (gap === 0) return '孩子自評與家長觀察一致，但這只代表「兩邊的印象相同」，第一堂課仍請以實際課堂表現確認。';
+    if (gap === 1) return '兩邊的描述只差一級，屬於正常範圍。第一堂課以實際表現為準即可。';
+
+    return s > p
+      ? '孩子把自己看得比家長觀察到的更靠近「' + dim.right + '」。可能在家裡沒有表現出來，也可能是孩子對自己的期待高於現況——第一堂課請以實際課堂表現為準，不要先採信任何一邊。'
+      : '家長看到的孩子比他自己認為的更靠近「' + dim.right + '」。孩子對自己的評價偏保守，這類情況通常缺的是信心而不是能力——第一堂課請留意他是否會低估自己已經會的部分。';
   }
 
   // persona = { student: {sq1:0..3}, parent: {pq1:0..3} }
@@ -274,9 +292,12 @@ window.FZA_PERSONA = {
       var pq = qOf(P.parent, dim.id);
       var s = sq && sAns[sq.id] !== undefined && sAns[sq.id] !== null ? Number(sAns[sq.id]) : null;
       var p = pq && pAns[pq.id] !== undefined && pAns[pq.id] !== null ? Number(pAns[pq.id]) : null;
-      var vals = [s, p].filter(function (v) { return v !== null; });
-      var score = vals.length ? vals.reduce(function (a, b) { return a + b; }, 0) / vals.length : null;
-      var band = score === null ? null : bandOf(dim, score);
+
+      // 帶班建議以孩子自評為主（課堂行為是他自己的第一手描述），
+      // 孩子沒填才退而用家長觀察。兩者不相加、不平均。
+      var base = s !== null ? s : p;
+      var band = base === null ? null : bandOf(dim, base);
+
       return {
         id: dim.id,
         name: dim.name,
@@ -284,15 +305,25 @@ window.FZA_PERSONA = {
         right: dim.right,
         student: s,
         parent: p,
-        score: score,
-        percent: score === null ? 0 : Math.round((score / 3) * 100),
+        studentText: sq && s !== null ? sq.options[s] : '',
+        parentText: pq && p !== null ? pq.options[p] : '',
+        studentBand: s === null ? null : bandOf(dim, s),
+        parentBand: p === null ? null : bandOf(dim, p),
+        studentLabel: s === null ? '尚未作答' : bandOf(dim, s).label,
+        parentLabel: p === null ? '尚未作答' : bandOf(dim, p).label,
         gap: (s !== null && p !== null) ? Math.abs(s - p) : null,
+        watch: watchOf(dim, s, p),
+        base: base,
+        baseFrom: s !== null ? 'student' : (p !== null ? 'parent' : ''),
+        // 進度條畫的是孩子自評的位置，不是平均值
+        percent: s === null ? (p === null ? 0 : Math.round((p / 3) * 100)) : Math.round((s / 3) * 100),
+        parentPercent: p === null ? null : Math.round((p / 3) * 100),
         band: band,
         label: band ? band.label : '尚未作答'
       };
     });
 
-    var answered = dims.filter(function (d) { return d.score !== null; });
+    var answered = dims.filter(function (d) { return d.base !== null; });
     var gaps = dims.filter(function (d) { return d.gap !== null && d.gap >= 2; });
 
     return {
@@ -310,10 +341,20 @@ window.FZA_PERSONA = {
   FZA.personaTips = function (dims) {
     var ranked = dims.filter(function (d) { return d.band; }).slice().sort(function (a, b) {
       // 極端值（很低或很高）優先，中間值最不需要特別處理
-      return Math.abs(b.score - 1.5) - Math.abs(a.score - 1.5);
+      return Math.abs(b.base - 1.5) - Math.abs(a.base - 1.5);
     });
     return ranked.slice(0, 3).map(function (d) {
-      return { dim: d.name, label: d.label, teach: d.band.teach, avoid: d.band.avoid };
+      return {
+        dim: d.name,
+        label: d.label,
+        from: d.baseFrom === 'parent' ? '依家長觀察' : '依孩子自評',
+        teach: d.band.teach,
+        avoid: d.band.avoid,
+        // 家長觀察落在不同區間時一併提醒，不把兩邊合成一個數字
+        other: (d.parentBand && d.studentBand && d.parentBand !== d.studentBand)
+          ? '家長觀察到的是「' + d.parentLabel + '」，第一堂課請自行確認實際落在哪一邊。'
+          : ''
+      };
     });
   };
 
@@ -323,11 +364,12 @@ window.FZA_PERSONA = {
     var by = {};
     dims.forEach(function (d) { by[d.id] = d; });
     var out = [];
+    // 以孩子自評（沒填則家長觀察）的原始選項為準，0～3 四級分成三段
     function pick(d, low, mid, high) {
-      return d.score <= 1 ? low : d.score >= 2.5 ? high : mid;
+      return d.base <= 1 ? low : d.base >= 3 ? high : mid;
     }
 
-    if (by.voice && by.voice.score !== null) {
+    if (by.voice && by.voice.base !== null) {
       out.push(forParent
         ? pick(by.voice,
             '孩子<b>卡住的時候不太會說出來</b>，上課我們會主動去問、去看他的反應，不會等他舉手。',
@@ -336,10 +378,10 @@ window.FZA_PERSONA = {
         : pick(by.voice,
             '這孩子<b>不會主動反映卡住</b>，老師要自己去問、去看他的手有沒有在動，不能等他舉手。',
             '這孩子<b>有開口的意願但需要時機</b>，課堂中段固定留一次提問窗口就夠。',
-            '這孩子<b>敢問、課堂反應快</b>，可以用對話推進，甚至讓他講給同組聽。'));
+            '這孩子<b>敢問、課堂反應快</b>，可以用對話推進，並請他把解法反過來講給老師聽。'));
     }
 
-    if (by.pace && by.focus && by.pace.score !== null && by.focus.score !== null) {
+    if (by.pace && by.focus && by.pace.base !== null && by.focus.base !== null) {
       var paceText = pick(by.pace,
         forParent ? '一次只教一個新觀念、步驟寫完整' : '一次只推一個新觀念、步驟寫滿',
         '講一段練一段，重點放在練習量',
@@ -352,7 +394,7 @@ window.FZA_PERSONA = {
         '</b>，' + focusText + '。');
     }
 
-    if (by.grit && by.drive && by.grit.score !== null && by.drive.score !== null) {
+    if (by.grit && by.drive && by.grit.base !== null && by.drive.base !== null) {
       var driveText = pick(by.drive,
         forParent ? '每堂課都有一個他拿得到的小成就' : '一堂課內拿得到的小過關',
         forParent ? '讓他看得見自己的進步' : '看得見的進步軌跡',
@@ -371,11 +413,8 @@ window.FZA_PERSONA = {
   FZA.personaGapNote = function (gaps) {
     if (!gaps || !gaps.length) return '';
     return gaps.map(function (d) {
-      var sHigher = d.student > d.parent;
-      return '<b>' + d.name + '</b>：孩子自評' + (sHigher ? '比家長觀察到的更靠近「' + d.right + '」' : '比家長觀察到的更靠近「' + d.left + '」') +
-        '。' + (sHigher
-          ? '可能在家裡沒有表現出來，或是孩子對自己的期待高於現況——第一個月請老師以實際課堂觀察為準。'
-          : '孩子對自己的評價偏保守，家長看到的樣子比他自認的更積極——這類孩子通常缺的是信心而不是能力。');
-    }).join('<br>');
+      return '<b>' + d.name + '</b>　孩子自評：' + d.studentLabel +
+        '　／　家長觀察：' + d.parentLabel + '<br>' + d.watch;
+    }).join('<br><br>');
   };
 })(window.FZA);

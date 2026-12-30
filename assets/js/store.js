@@ -38,7 +38,8 @@
           note: info.note || ''
         },
         persona: { student: {}, parent: {} },   // dimId -> 0..3
-        ability: {},                            // subjectId -> { scopeId, answers: {itemId: idx}, doneAt }
+        // subjectId -> { scopeId, answers: {itemId: idx}, flags: {itemId: 'guess'|'unseen'}, doneAt }
+        ability: {},
         finishedAt: ''
       };
       writeAll(all);

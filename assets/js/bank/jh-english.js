@@ -18,6 +18,27 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['is', 'are', 'be', 'am'],
           answer: 0,
+          solve: '第三人稱單數 She 搭配 is。',
+          wrong: {
+            '1': {
+              cause: '可能是尚未把「第三人稱單數配 is」變成反射動作，看到人物主詞就先想到最常聽到的 are；也有可能受中文「是」不隨人稱變化的影響，覺得哪個 be 動詞都通。另一種可能只是作答快，把 She 掃成 They。',
+              ask: '你先唸一次 She are my new teacher，再唸 She is my new teacher，哪一句順？你剛剛是怎麼挑的？',
+              teach: '用 I–am／He, She, It–is／We, You, They–are 三欄表，讓他自己把主詞歸位。再做十題只換主詞的口頭接龍，要求邊說邊指表格欄位，把對應關係練成反射。',
+              check: '「My sister ＿＿ a nurse.（is／are）」正解 is。答對代表 She 類主詞配 is 已經建立，前一題較可能是主詞看漏；若仍選 are，代表第三人稱單數與 is 的連結還不穩，下一堂先補主詞分類再練句型。'
+            },
+            '2': {
+              cause: '可能是把課堂上聽到的「be 動詞」這個名稱直接當成可以填進句子的字，還沒區分 be 是家族原形、am/is/are 才是現在式形式。也有可能看過 will be、to be 這類用法，印象中 be 可以單獨接在主詞後面。',
+              ask: 'be 動詞有哪幾個長相？請你唸出來。那 be 這個字本身，要在什麼情況下才會直接出現在句子裡？',
+              teach: '先把 be 定位成「原形、家族的名字」，在白板畫 be → am / is / are 的分支圖，現在式句子一律要從分支裡挑一個。短期內先不談 will be、to be，避免再混淆。',
+              check: '「They ＿＿ good friends.（be／are）」正解 are。答對代表現在式要用變化形已經掌握；若仍選 be，代表原形與現在式形式尚未分開，需再做一輪「把 be 改成正確形式」的改寫練習。'
+            },
+            '3': {
+              cause: '可能是把 am 當成最早學會、最熟悉的 be 動詞，不確定時就先選它；也可能是 I am 唸得太順，手比腦快。另一種可能是規則其實知道，但把題目主詞看成 I 而不是 She。',
+              ask: 'am 只能配哪一個主詞？這題的主詞是誰？請你把主詞圈起來，再把整句唸一次給我聽。',
+              teach: '強調 am 的「獨生子」特性：整個英文裡 am 只跟 I 走。做八題快速判斷，給主詞立刻說 be 動詞，只要主詞不是 I 就不能說 am，錯一次就回頭唸三次 I am。',
+              check: '「Mr. Lin ＿＿ our math teacher.（am／is）」正解 is。答對代表 am 只配 I 的限制已掌握，前題較可能是主詞看漏；若仍選 am，代表 am 被當成萬用 be 動詞，需要專練主詞辨識。'
+            }
+          },
           why: '第三人稱單數 She 搭配 is。常見錯誤是選 are，誤把 She 當複數。'
         },
         {
@@ -28,6 +49,27 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['are not', 'am not', 'not are', 'is not'],
           answer: 0,
+          solve: 'Tom and Jerry 是複數主詞，用 are not。',
+          wrong: {
+            '1': {
+              cause: "可能是把 am not（I'm not）當成最常聽到的否定組合直接套用，還沒把否定句拆成「先由主詞決定 be 動詞、再加 not」兩個步驟。也有可能只看到空格後面的 brothers，沒回頭確認主詞是誰。",
+              ask: '先不要管 not。如果這句是肯定句 Tom and Jerry ＿＿ brothers，你會填什麼？填完再把 not 加回去看看。',
+              teach: '給一張「先選 be 動詞、再加 not」的兩步驟流程卡，要求他在每題旁邊寫下第一步的答案。練六題不同主詞的否定句，強迫寫出中間步驟，不准直接勾選項。',
+              check: '「You and Amy ＿＿ in the same class.（are not／am not）」正解 are not。答對代表兩步驟流程可用；若仍選 am not，代表否定句被當成固定片語在背，需要回到主詞與 be 動詞的配對表。'
+            },
+            '2': {
+              cause: '可能是受中文「不是」的語序影響，把否定詞擺到動詞前面；也有可能是把 do not 的結構記成「not＋動詞」再套到 be 動詞句上。另一種可能是本來知道 are not，但選項讀得快，沒注意順序被調換。',
+              ask: '請你把 Tom and Jerry not are brothers. 整句唸出來，順嗎？在英文裡，not 通常站在 be 動詞的哪一邊？',
+              teach: '拿三張字卡（主詞／are／not）讓他實體排序，排好後唸三遍，建立「be 動詞在前、not 在後」的順序感。再做五題重組句，只練語序、不換內容。',
+              check: '給 He／not／is 三張字卡，請他排成正確句子並補上 a doctor。正解 He is not a doctor. 答對代表語序概念已建立；若仍排成 He not is，代表中文語序的干擾還在，需要持續做重組練習。'
+            },
+            '3': {
+              cause: '可能是把 Tom and Jerry 看成一個整體名稱（例如卡通名）而當作單數；也有可能只掃到最靠近空格的 Jerry 就決定用 is。這個選擇常見於還沒養成「看到 and 連接兩個人要算複數」檢查習慣的階段，但也可能只是看漏前面的名字。',
+              ask: '這句話裡總共有幾個人？請你用手指一個一個指給我看，再告訴我這個人數要配哪一個 be 動詞。',
+              teach: '練「數人頭」步驟：圈出主詞裡所有名字，先寫下數字，再對照 1 → is、2 以上 → are。做八題主詞含 and 的句子，要求每題都先寫出人數才作答。',
+              check: '「My brother and I ＿＿ at home.（is／are）」正解 are。答對代表 and 構成複數主詞的判斷已建立；若仍選 is，代表還是只看最靠近空格的名詞，下一堂要先練主詞範圍的圈選。'
+            }
+          },
           why: 'Tom and Jerry 是複數主詞，用 are not。選 is not 是誤把兩人當一人。'
         },
         {
@@ -38,6 +80,27 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['They', 'We', 'He', 'You'],
           answer: 1,
+          solve: 'Kevin and I 包含說話者自己，代名詞用 We。',
+          wrong: {
+            '0': {
+              cause: '可能是看到「兩個人」就直接選複數的第三人稱 They，還沒把「I 有沒有包含在裡面」列為判斷條件；也有可能把 Kevin and I 讀成 Kevin and Amy 這類兩個他人的組合。',
+              ask: 'Kevin and I 這幾個字裡，有沒有包含你自己？講話的人把自己也算進去時，中文會說「我們」還是「他們」？',
+              teach: '教「我在不在裡面」的分流：有 I → We；沒有 I 也沒有 you → They；有 you → You。讓他替三種組合各造一句並圈出關鍵字，再做六題替換練習。',
+              check: '「__Mary and I__ like music.」請他替換畫線部分，正解 We。答對代表包含說話者就用 We 已經成立；若仍選 They，代表 I 還沒被納入判斷條件，需再做含 I 的主詞辨識練習。'
+            },
+            '2': {
+              cause: '可能是視線停在 Kevin 這個男生名字上，只替換了畫線範圍的一半；也有可能沒注意到畫線還包含 and I。這個選擇常見於尚未習慣先確認畫線起訖的學生，但也可能只是作答太快。',
+              ask: '請你把畫線的部分一個字一個字唸出來，總共幾個字？你選的 He 是替換掉其中哪幾個字？',
+              teach: '要求作答前先用筆把畫線部分框起來並數出字數，再去找代名詞。練五題畫線長度不一的替換題，每題都要先口頭報出「我要替換的是哪幾個字」。',
+              check: '「__My father and my mother__ are teachers.」替換畫線部分，正解 They。答對代表畫線範圍判讀正確；若答成 He 或 She，代表仍只替換了部分內容，需要固定「先框再換」的動作。'
+            },
+            '3': {
+              cause: '可能是把句中的 classmates 理解成正在對同學說話，因而選了第二人稱；也可能是記得 You 單複數都能用，不確定時當成安全牌。另一種可能是把 I 誤讀成對話的對象，而不是說話者本人。',
+              ask: 'You 指的是誰？是講話的人自己，還是被講話的那一個人？這句裡的 I 又站在哪一邊？',
+              teach: '畫說話者（I／We）、聽話者（You）、第三方（He／She／They）的三角關係圖，讓他把句中人物放進對應角落再選代名詞。做六題先標人物位置、再填代名詞的練習。',
+              check: '「老師對學生說：Peter and I are in Class 1.」問他畫線的 Peter and I 要換成哪個代名詞，正解 We。答對代表說話者與聽話者已能分辨；若仍選 You，代表人稱角色的對應還沒建立，需用角色圖反覆定位。'
+            }
+          },
           why: 'Kevin and I 包含說話者自己，代名詞用 We。選 They 是忽略了 I 在其中。'
         },
         {
@@ -48,6 +111,27 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['she', 'her', 'hers', 'he'],
           answer: 1,
+          solve: '人稱代名詞放在動詞或介系詞後面時要用受格。先確認這個代名詞在句子裡是當主詞還是當受詞，再決定用哪一格。',
+          wrong: {
+            '0': {
+              cause: '可能是只確認了「要指一位女生」就選了最熟的 she，還沒檢查這個代名詞在句中是當主詞還是受詞；也有可能受格概念其實知道，但沒留意空格就在動詞 know 的後面。',
+              ask: '空格前面是哪一個字？know 是一個動作，被知道的那個人放在動作後面，要用主格還是受格？',
+              teach: '用「主格站在動詞前、受格站在動詞後」的位置口訣，搭配 I／me、he／him、she／her 配對表。讓他在六個句子裡先標出空格位置是動詞前或動詞後，再填代名詞。',
+              check: '「Amy calls ＿＿ every night.（he／him）」正解 him。答對代表位置判斷已能帶動格位選擇；若仍選 he，代表主受格與位置的規則尚未連結，下一堂先練空格定位再練格位。'
+            },
+            '2': {
+              cause: '可能是把字尾有 s 的 hers 誤當成受格的變化形，還沒分開「受格 her」與「所有代名詞 hers」；也有可能是記得 her 身兼所有格與受格兩種身分，一時分不清而改選看起來更特別的 hers。',
+              ask: 'hers 後面可以再接名詞嗎？請你用 hers 造一句給我聽，我們看看它代表的是人還是東西。',
+              teach: '明確區分三欄：her（她的，後面要接名詞）、hers（她的東西，後面不接名詞）、her（受格，接在動詞或介系詞後）。用「hers＝her＋名詞的縮寫」說明，再做六題二選一辨析。',
+              check: '「That red bike is ＿＿.（her／hers）」正解 hers。答對代表 hers 放句尾、不接名詞的規則已掌握；若選 her，代表 s 字尾的功能還沒分辨出來，可再追加 I like ＿＿ bike. 一題確認所有格。'
+            },
+            '3': {
+              cause: '可能是沒讀到括號裡「代替 that girl」的提示，只憑句意猜性別；也有可能把 girl 看成 boy，或只記得 know 後面要接一個人，沒細看是誰。這個選擇也常見於作答速度偏快、略過括號說明的情況。',
+              ask: '題目括號裡寫這個代名詞要代替誰？請你把那兩個字唸出來，再告訴我那是男生還是女生。',
+              teach: '建立「先讀括號提示、再看選項」的作答順序，要求他用筆在提示詞下面畫線。練五題附提示的代名詞題，每題都要先寫下提示詞指的是誰才准選答案。',
+              check: '「My mother loves ＿＿ very much.（代替 my little brother；him／her）」正解 him。答對代表提示詞有被讀進去；若選 her，代表仍可能被句中其他名詞牽走，需要固定畫線提示的動作。'
+            }
+          },
           why: '動詞 know 後面要用受格 her，不能用主格 she。hers 是所有代名詞，也不對。'
         },
         {
@@ -58,6 +142,27 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['Those are dog.', 'This is a dog.', 'That is a dog.', 'These are dogs.'],
           answer: 2,
+          solve: '遠處的單數事物用 that。This 用於近處，These/Those 用於複數。',
+          wrong: {
+            '0': {
+              cause: '可能是抓到題幹的「遠處」就選了同樣表示遠的 Those，還沒把「一隻＝單數」一起納入判斷；也有可能沒注意到這個選項的 dog 沒有加 s，整句本身並不成立。這個選擇常見於只用單一條件篩選選項的情況。',
+              ask: '題目說的是幾隻狗？Those 是用在一個還是很多個？再請你唸一次 Those are dog，聽聽看哪裡怪怪的。',
+              teach: '用近／遠 × 單數／複數的二維表格，四格分別填 this／that／these／those，要求他每題都勾兩個條件才作答。再練八題需同時判斷遠近與數量的句子。',
+              check: '請他分別說出「指著遠方的幾隻鳥：那些是鳥」與「指著遠方一隻鳥：那是一隻鳥」，正解依序為 Those are birds. 與 That is a bird. 兩句都對代表兩個條件能同時運作；若混用，代表還停留在單一條件判斷。'
+            },
+            '1': {
+              cause: '可能是把 this 當成預設的指示詞，遠近條件還沒進入判斷流程；也有可能是中文「那是一隻狗」的「那」沒有連到 that，只注意到句型 ... is a dog 看起來正確。另一種可能是題幹「遠處」兩個字被略過。',
+              ask: '題目說小明指著哪裡的狗，遠的還是近的？中文的「這」和「那」，分別對到英文哪一個字？',
+              teach: '用實體距離演練：拿手上的筆說 This is a pen，指教室另一端的門說 That is a door，讓他走動並說出十組。把中文「這／那」與 this／that 直接對貼在同一張卡片上。',
+              check: '老師指著走廊盡頭的車，請他說出「那是一輛車」，正解 That is a car. 答對代表遠近已能對應；若說成 This is a car，代表距離條件尚未納入判斷，需要繼續用實體距離練習。'
+            },
+            '3': {
+              cause: '可能是看到選項中唯一文法完整的複數句就選了它，還沒回頭核對題幹只有一隻狗；也有可能把 these／those 的遠近記反，想選「遠的複數」卻挑到近的。另一種可能是兩個條件都看了，但對應關係尚未穩定。',
+              ask: '請你先寫下這題有幾隻狗、在遠處還是近處這兩個答案，再回頭看你選的 These are dogs 符合其中哪一個。',
+              teach: '要求作答前在題目旁寫下「遠／近」與「單／複」兩個標記，再對照四格表選字。練六題中文轉英文，每題都要先寫出標記才准動筆寫句子。',
+              check: '請他把「這是一隻貓。」譯成英文，正解 This is a cat. 答對代表單數與近處能同時處理；若譯成 These are cats，代表數量判斷仍容易被選項或語感帶走，需要回到標記步驟。'
+            }
+          },
           why: '遠處的單數事物用 that。This 用於近處，These/Those 用於複數。'
         },
         {
@@ -68,6 +173,27 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['That', 'This', 'These', 'Those'],
           answer: 2,
+          solve: '手上拿著（近處）的複數物品用 These。',
+          wrong: {
+            '0': {
+              cause: '可能是被括號中文「那些書」的「那」字牽引而選 That，還沒把句中的 are 當成判斷線索；也可能是 this／that／these／those 四個字尚未分成單複數兩組。這個選擇也可能只是沒讀到括號的情境說明。',
+              ask: '句子裡的 be 動詞是 are，are 配單數還是複數？你選的 That 是單數還是複數？兩邊對得起來嗎？',
+              teach: '教「先看 be 動詞再選主詞」的逆推法：看到 are 只能填 These／Those，看到 is 只能填 This／That。做六題給 be 動詞選指示詞的練習，養成先看動詞的習慣。',
+              check: '「＿＿ is my pen.（These／This）」正解 This。答對代表能用 be 動詞逆推單複數；若仍選 These，代表指示詞的單複數分組還沒建立，需先做四個字的分組練習。'
+            },
+            '1': {
+              cause: '可能是抓到「手上拿著」等於近處就選了 This，數量條件尚未同時納入；也有可能是把 books 的複數字尾看漏。這個選擇常見於遠近判斷已建立、但單複數還沒接上的階段，也可能只是作答過快。',
+              ask: '請你唸出空格後面的三個字 are my books，books 是一本還是很多本？很多本的時候，近處要用哪個字？',
+              teach: '把四個字排成 2×2 表並反覆口頭抽考：近單 this、近複 these、遠單 that、遠複 those。練習時固定遠近、只變動數量，讓他感受 this → these 的對應。',
+              check: '請他手上拿著幾枝筆說出「這些是我的筆」，正解 These are my pens. 答對代表近處複數已能處理；若說成 This is my pen，代表數量條件仍會被忽略，需要繼續練 this／these 的對照。'
+            },
+            '3': {
+              cause: '可能是只讀了中文「那些書」而選 Those，沒讀到括號裡「手上拿著」代表近處；也有可能遠近規則其實知道，但中文的「那些」被習慣性對應到 Those。這個選擇也常見於情境描述被略過的情況。',
+              ask: '括號裡說書現在在哪裡，在手上還是在遠方？拿在手上的東西，英文會用 these 還是 those？',
+              teach: '說明中文的「這些／那些」不一定對得上英文的遠近，要以實際距離為準。用實物練習：手上拿三本書說 These are my books，放到對面桌上再說 Those are my books，讓他體會差別。',
+              check: '請他說出「書放在教室另一端的桌上：那些是我的書」，正解 Those are my books.；接著問同樣的書拿在手上時怎麼說，正解改用 These。兩題都對代表距離能決定用字；若兩題都用 Those，代表仍以中文字面判斷。'
+            }
+          },
           why: '手上拿著（近處）的複數物品用 These。Those 是遠處複數，That/This 是單數。'
         },
         {
@@ -78,6 +204,27 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['Yes, you are.', 'No, I is not.', 'No, you am not.', 'Yes, I am.'],
           answer: 3,
+          solve: '問 Are you...? 要用 I 回答，肯定是 Yes, I am.。',
+          wrong: {
+            '0': {
+              cause: '可能是把問句裡的 you 直接搬到答句，還沒轉換成回答者的立場；也可能受中文問答常省略主詞的影響，覺得照抄問句最安全。這個選擇常見於尚未建立「問 you 答 I」互換習慣的階段。',
+              ask: '老師問你 Are you a student? 這個 you 指的是誰，是你還是我？那你回答的時候要用哪個字稱呼自己？',
+              teach: '做兩人對練：老師問 Are you...，學生必須先指自己再回答 I am，反覆十組。把 you ↔ I 的雙向箭頭寫在白板上，每答一題就指一次箭頭強化互換關係。',
+              check: '問他 Are you happy? 請用肯定句回答，正解 Yes, I am. 答對代表問答主詞互換已建立；若回答 Yes, you are，代表仍在照抄問句主詞，需要繼續做口頭問答對練再回來看書面題。'
+            },
+            '1': {
+              cause: '可能是已經完成 you → I 的主詞互換，但 be 動詞沒跟著換成 am；也可能是把 is 當成最常見、最順手的 be 動詞直接填入。另一種可能是 I am 其實記得，但答句太短，沒整句唸過檢查就勾選。',
+              ask: '主詞你換對了。那 I 要配哪一個 be 動詞？請你把 I am 和 I is 各唸一次，哪一句是對的？',
+              teach: '強化 I–am 的綁定：做十題只用 I 當主詞的肯定與否定句，要求每句都唸出聲。並提醒答句也要套用同一張主詞配對表，不是只有題幹才需要檢查。',
+              check: '問他 Are you tired? 請用否定句回答，正解 No, I am not. 答對代表主詞與 be 動詞能一起轉換；若說成 No, I is not，代表 I–am 的綁定在答句情境下還不穩，需補口說練習。'
+            },
+            '2': {
+              cause: '可能是記得答句要用 am，卻把問句的主詞 you 一起保留下來，形成主詞與 be 動詞只換了一半；也可能是在選項中只掃到 am not 這個熟悉的組合就勾選，沒看前面的主詞是誰。',
+              ask: '請你把 you am not 整句唸出來。am 可以配 you 嗎？如果不行，是主詞要改還是動詞要改？',
+              teach: '練「主詞與 be 動詞要成組一起換」的概念：給一個問句，要求他先寫下答句主詞、再寫 be 動詞，兩步都寫完才選答案。做六組問答改寫，每組都要留下書面步驟。',
+              check: '問他 Is he your brother? 請用肯定句回答，正解 Yes, he is. 答對代表主詞與 be 動詞能成組對應；若出現 he am 或 you is 這類組合，代表兩者仍被分開處理，需要再做成組改寫練習。'
+            }
+          },
           why: '問 Are you...? 要用 I 回答，肯定是 Yes, I am.。選 Yes, you are. 是把問答主詞搞混了。'
         },
         {
@@ -88,6 +235,27 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['Those is my friends.', 'These is a cat.', 'That are birds.', 'These are my friends.'],
           answer: 3,
+          solve: 'These（複數近指）要搭配 are。Those is 和 These is 都是複數配單數，That are 是單數配複數，全部錯誤。',
+          wrong: {
+            '0': {
+              cause: '可能是注意力放在句尾 my friends 的複數形上，覺得句尾正確整句就正確，還沒檢查 Those 與 is 的搭配；也可能是把 is 當成預設的 be 動詞。這個選擇也常見於尚未養成逐項核對主詞與動詞習慣的情況。',
+              ask: '請你把這句的主詞和 be 動詞各圈起來。Those 是幾個？is 配幾個？兩個圈起來的字對得上嗎？',
+              teach: '教「圈主詞、圈動詞、比單複數」三步驟改錯法，要求他在每個選項旁標上單或複再判斷。練六題找錯並改正，每題都要寫出錯在哪一組搭配，而不只是選出正確句。',
+              check: '「Those ＿＿ my cousins.（is／are）」正解 are。答對代表 those 配 are 的搭配已建立；若仍選 is，代表指示詞的單複數還沒能影響動詞選擇，需要回到四個字的分組表重練。'
+            },
+            '1': {
+              cause: '可能是看到 a cat 這個正確的單數名詞就認定整句沒問題，忽略句首 These 是複數；也可能是把 These 讀成 This。這個選擇常見於只核對句子某一段、尚未整句掃描的作答方式，也可能只是沒看完整句。',
+              ask: '這句到底在講一隻貓還是很多隻？請你把 These、is、a cat 三個部分分別標上單或複，看看哪裡不一致。',
+              teach: '練「整句一致性檢查」：指示詞、be 動詞、名詞三處都要標單複數，三處一致才算對。做六題三處標記練習，刻意放入只有一處不一致的句子，訓練他找出不一致的位置。',
+              check: '請他說明 These is a book. 錯在哪裡，並改成兩種正確說法，正解為 This is a book. 或 These are books. 能給出其中一種並指出單複數不一致，代表整句檢查可運作；若只把 is 改成 are 卻留著 a book，代表名詞端尚未納入檢查。'
+            },
+            '2': {
+              cause: '可能是被句尾的複數 birds 吸引，順勢選了 are，沒回頭確認主詞 That 是單數；也有可能是 That 與 Those 的字形在快速閱讀時被看混。這個選擇常見於由後往前判斷動詞、尚未以主詞為準的階段。',
+              ask: '句子裡決定 be 動詞的是前面的主詞還是後面的名詞？請你先把主詞 That 圈出來，它是一個還是很多個？',
+              teach: '強調 be 動詞由主詞決定。用遮住句尾名詞的方式練習：只看主詞就先決定 is 或 are，再掀開後面核對。做八題遮字練習，讓他習慣以主詞當判斷起點。',
+              check: "「That ＿＿ my sister's bike.」與「Those ＿＿ my books.」（皆 is／are 二選一），正解依序為 is、are。兩題都對代表主詞主導的規則已建立；若答反，代表仍以句尾名詞判斷動詞，需要繼續遮字練習。"
+            }
+          },
           why: 'These（複數近指）要搭配 are。Those is 和 These is 都是複數配單數，That are 是單數配複數，全部錯誤。'
         }
       ]
@@ -106,6 +274,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['boxes', 'boxi', 'boxs', 'boxies'],
           answer: 0,
+          solve: '字尾是 x 的名詞加 -es 變複數，所以是 boxes。',
           why: '字尾是 x 的名詞加 -es 變複數，所以是 boxes。直接加 -s 是常見錯誤。'
         },
         {
@@ -116,6 +285,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['children', 'childs', 'childes', 'childrens'],
           answer: 0,
+          solve: 'child 是不規則複數，正確形式是 children。',
           why: 'child 是不規則複數，正確形式是 children。childs / childrens 都是錯誤類推。'
         },
         {
@@ -126,6 +296,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['a', 'an', 'the', '/（不填）'],
           answer: 1,
+          solve: 'umbrella 的發音以母音 /ʌ/ 開頭，所以用 an。選 a 是看字母 u 卻忘了看發音。',
           why: 'umbrella 的發音以母音 /ʌ/ 開頭，所以用 an。選 a 是看字母 u 卻忘了看發音。'
         },
         {
@@ -136,6 +307,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['an', 'the', '/（不填）', 'a'],
           answer: 1,
+          solve: '雙方都知道是哪扇窗（特定），所以用定冠詞 the。a 是泛指，用在此處語意不清。',
           why: '雙方都知道是哪扇窗（特定），所以用定冠詞 the。a 是泛指，用在此處語意不清。'
         },
         {
@@ -146,6 +318,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["Lisa s'", 'of Lisa', "Lisa's", 'Lisas'],
           answer: 2,
+          solve: "人名後加 's 表示所有，寫作 Lisa's。apostrophe 的位置放在 s 前，不是後。",
           why: "人名後加 's 表示所有，寫作 Lisa's。apostrophe 的位置放在 s 前，不是後。"
         },
         {
@@ -156,6 +329,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['he', 'him', 'his', 'her'],
           answer: 2,
+          solve: '代名詞後面緊接著名詞時，要用所有格形式（他的、她的、我的）。先看空格後面有沒有名詞，有就用所有格。',
           why: '修飾名詞的所有格用 his（他的），不是主格 he 或受格 him。her 是女性用法。'
         },
         {
@@ -166,6 +340,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['I drink two water every day.', 'I drink two watering every day.', 'I drink two waters every day.', 'I drink two glasses of water every day.'],
           answer: 3,
+          solve: 'water 是不可數名詞，不能直接說 two waters，要用 two glasses of water。這是不可數名詞量詞的標準用法。',
           why: 'water 是不可數名詞，不能直接說 two waters，要用 two glasses of water。這是不可數名詞量詞的標準用法。'
         },
         {
@@ -176,6 +351,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['I play basketballs after school.', 'I play the basketball after school.', 'I play a basketball after school.', 'I play basketball after school.'],
           answer: 3,
+          solve: '球類運動前不加冠詞，直接說 play basketball。',
           why: '球類運動前不加冠詞，直接說 play basketball。加 the 或 a 都是常見錯誤。'
         }
       ]
@@ -194,6 +370,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['What', 'Where', 'When', 'Who'],
           answer: 0,
+          solve: '問喜歡的科目（事物）用 What。',
           why: '問喜歡的科目（事物）用 What。Who 問人，Where 問地點，When 問時間。'
         },
         {
@@ -204,6 +381,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['Where is your pen?', 'Who is your pen?', 'When is your pen?', 'What is your pen?'],
           answer: 0,
+          solve: '底線部分 on the desk 是地點，要用 Where 來問。What 問事物，Who 問人。',
           why: '底線部分 on the desk 是地點，要用 Where 來問。What 問事物，Who 問人。'
         },
         {
@@ -214,6 +392,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['Where', 'Who', 'How', 'What'],
           answer: 1,
+          solve: '問人的身份用 Who。',
           why: '問人的身份用 Who。What 問事物，Where 問地點，How 問方式或狀態。'
         },
         {
@@ -224,6 +403,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['Please closes the door.', 'Please close the door.', 'Please closing the door.', 'You close the door.'],
           answer: 1,
+          solve: '祈使句以原形動詞開頭，加 please 表禮貌。closes 是第三人稱加 -s，closing 是進行式，都不可用於祈使句。',
           why: '祈使句以原形動詞開頭，加 please 表禮貌。closes 是第三人稱加 -s，closing 是進行式，都不可用於祈使句。'
         },
         {
@@ -234,6 +414,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["No running the classroom.", "Don't runs in the classroom.", "Don't run in the classroom.", "Not run in the classroom."],
           answer: 2,
+          solve: "否定祈使句用 Don't + 原形動詞。Don't runs 後面不能加 -s，Not run 則缺少助動詞。",
           why: "否定祈使句用 Don't + 原形動詞。Don't runs 後面不能加 -s，Not run 則缺少助動詞。"
         },
         {
@@ -244,6 +425,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['at', 'in', 'on', 'for'],
           answer: 2,
+          solve: '星期幾前面用 on。',
           why: '星期幾前面用 on。at 用於時刻（如 at 7:00），in 用於月份或年份（如 in July）。'
         },
         {
@@ -254,6 +436,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['at', 'by', 'in', 'on'],
           answer: 3,
+          solve: '貼在牆面上用 on（表面接觸）。',
           why: '貼在牆面上用 on（表面接觸）。in 是空間內部，at 用於特定地點如 at school。'
         },
         {
@@ -264,6 +447,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["I'm ten years old.", "I'm in Taipei.", "I'm a student.", "I'm fine, thank you."],
           answer: 3,
+          solve: "How are you? 是問狀態，回答 I'm fine. 才符合。其他選項分別是年齡、地點、身份，都答非所問。",
           why: 'How are you? 是問狀態，回答 I\'m fine. 才符合。其他選項分別是年齡、地點、身份，都答非所問。'
         }
       ]
@@ -282,6 +466,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['goes', 'going', 'gone', 'go'],
           answer: 0,
+          solve: 'Mary 是第三人稱單數，現在簡單式動詞要加 -s，go → goes。用 go 是忘記加 -s 的常見錯。',
           why: 'Mary 是第三人稱單數，現在簡單式動詞要加 -s，go → goes。用 go 是忘記加 -s 的常見錯。'
         },
         {
@@ -292,6 +477,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["doesn't", "isn't", "not", "don't"],
           answer: 0,
+          solve: "He 是第三人稱單數，否定助動詞用 doesn't，後面動詞恢復原形。",
           why: "He 是第三人稱單數，否定助動詞用 doesn't，後面動詞恢復原形。用 don't 是忽略主詞人稱。"
         },
         {
@@ -302,6 +488,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['Is', 'Do', 'Does', 'Are'],
           answer: 1,
+          solve: 'your parents 是複數，疑問句用 Do。',
           why: 'your parents 是複數，疑問句用 Do。Does 用於第三人稱單數，Are/Is 是 be 動詞疑問句。'
         },
         {
@@ -312,6 +499,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['I go always to bed at ten.', 'I always go to bed at ten.', 'Always I go to bed at ten.', 'I go to bed always at ten.'],
           answer: 1,
+          solve: '頻率副詞（always）放在一般動詞 go 之前。放在句首或動詞之後都是錯誤位置。',
           why: '頻率副詞（always）放在一般動詞 go 之前。放在句首或動詞之後都是錯誤位置。'
         },
         {
@@ -322,6 +510,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['她偶爾吃早餐', '她每天吃早餐', '她從不吃早餐', '她有時候吃早餐'],
           answer: 2,
+          solve: 'never 表示「從不、一次也沒有」，頻率為 0%。sometimes 是偶爾，always 是總是。',
           why: 'never 表示「從不、一次也沒有」，頻率為 0%。sometimes 是偶爾，always 是總是。'
         },
         {
@@ -332,6 +521,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['She will read a book tomorrow.', 'She is reading a book now.', 'She reads a book every night.', 'She read a book yesterday.'],
           answer: 2,
+          solve: '描述習慣性動作用現在簡單式，She reads a book every night. 最符合。每天習慣不用進行式或過去式。',
           why: '描述習慣性動作用現在簡單式，She reads a book every night. 最符合。每天習慣不用進行式或過去式。'
         },
         {
@@ -342,6 +532,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['Yes, he is.', 'Yes, he do.', 'Yes, he plays.', 'Yes, he does.'],
           answer: 3,
+          solve: 'Does 開頭的問句要用 does 回答：Yes, he does.。用 is 是混淆了 be 動詞句，he do 則助動詞人稱錯誤。',
           why: 'Does 開頭的問句要用 does 回答：Yes, he does.。用 is 是混淆了 be 動詞句，he do 則助動詞人稱錯誤。'
         },
         {
@@ -352,6 +543,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['teached', 'teachs', 'teachies', 'teaches'],
           answer: 3,
+          solve: '字尾是 ch 的動詞加 -es，所以是 teaches。',
           why: '字尾是 ch 的動詞加 -es，所以是 teaches。teached 是過去式（且不規則），不適用此題。'
         }
       ]
@@ -370,6 +562,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['is running', 'running', 'run', 'runs'],
           answer: 0,
+          solve: '現在進行式＝be 動詞＋動詞-ing，主詞 The dog 為單數用 is running。只有 running 缺少 be 動詞，不完整。',
           why: '現在進行式＝be 動詞＋動詞-ing，主詞 The dog 為單數用 is running。只有 running 缺少 be 動詞，不完整。'
         },
         {
@@ -380,6 +573,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['swimming', 'swims', 'swiming', 'swimmed'],
           answer: 0,
+          solve: 'swim 為「短母音＋單子音」結尾，要重複最後子音再加 -ing：swimming。',
           why: 'swim 為「短母音＋單子音」結尾，要重複最後子音再加 -ing：swimming。swiming 只加一個 m 是錯誤的。'
         },
         {
@@ -390,6 +584,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['There is', 'There are', 'It is', 'They are'],
           answer: 1,
+          solve: 'three birds 是複數，所以用 There are。',
           why: 'three birds 是複數，所以用 There are。There is 接單數，It is 和 They are 不用於此句型。'
         },
         {
@@ -400,6 +595,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["isn't no", "isn't", "aren't", "is not"],
           answer: 1,
+          solve: "milk 是不可數名詞（單數），用 isn't。否定句中用 any 而非 some，isn't no 是雙重否定錯誤。",
           why: 'milk 是不可數名詞（單數），用 isn\'t。否定句中用 any 而非 some，isn\'t no 是雙重否定錯誤。'
         },
         {
@@ -410,6 +606,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['much', 'some', 'any', 'many'],
           answer: 2,
+          solve: '疑問句中用 any。',
           why: '疑問句中用 any。some 通常用在肯定句；many 修飾可數名詞複數，much 修飾不可數名詞，兩者語意也不完全合。'
         },
         {
@@ -420,6 +617,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['few', 'many', 'much', 'some'],
           answer: 2,
+          solve: 'time 是不可數名詞，用 much。',
           why: 'time 是不可數名詞，用 much。many 只能修飾可數複數名詞。few 修飾可數名詞，也不適用。'
         },
         {
@@ -430,6 +628,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["is not sing", "not singing", "doesn't singing", "isn't singing"],
           answer: 3,
+          solve: "現在進行式否定：be 動詞＋not＋動詞-ing，She isn't singing。",
           why: "現在進行式否定：be 動詞＋not＋動詞-ing，She isn't singing。doesn't singing 是混用助動詞與進行式。"
         },
         {
@@ -440,6 +639,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['sleep', 'slept', 'sleeps', 'is sleeping'],
           answer: 3,
+          solve: '「現在正在睡覺」用現在進行式 is sleeping。Be quiet! 暗示動作正在進行。',
           why: '「現在正在睡覺」用現在進行式 is sleeping。Be quiet! 暗示動作正在進行。sleeps 是習慣性動作。slept 是過去式。'
         }
       ]
@@ -458,6 +658,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['can', 'cans', 'is can', 'can to'],
           answer: 0,
+          solve: 'can 是情態助動詞，不加 -s，後接原形動詞，不加 to。can to ride 和 is can 都是錯誤用法。',
           why: 'can 是情態助動詞，不加 -s，後接原形動詞，不加 to。can to ride 和 is can 都是錯誤用法。'
         },
         {
@@ -468,6 +669,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['must', 'should to', 'must to', 'musts'],
           answer: 0,
+          solve: '情態助動詞不加 to 和 -s，直接接原形動詞。must 表規定義務，must to 是常見多加 to 的錯誤。',
           why: '情態助動詞不加 to 和 -s，直接接原形動詞。must 表規定義務，must to 是常見多加 to 的錯誤。'
         },
         {
@@ -478,6 +680,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['You must rest more.', 'You should rest more.', 'You can rest more.', 'You will rest more.'],
           answer: 1,
+          solve: 'should 表「建議」語氣最自然。must 語氣太強（命令或義務），can 表能力，will 表未來，都不適合表建議。',
           why: 'should 表「建議」語氣最自然。must 語氣太強（命令或義務），can 表能力，will 表未來，都不適合表建議。'
         },
         {
@@ -488,6 +691,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['The soup smells wonderfully.', 'The soup smells wonderful.', 'The soup smells wonder.', 'The soup smells to be wonderful.'],
           answer: 1,
+          solve: 'smell 是連綴動詞（感官連綴），後接形容詞 wonderful，不接副詞 wonderfully。',
           why: 'smell 是連綴動詞（感官連綴），後接形容詞 wonderful，不接副詞 wonderfully。這是學生常犯的錯誤。'
         },
         {
@@ -498,6 +702,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["can not to", "don't can", "can't", "mustn't"],
           answer: 2,
+          solve: 'can 本身就是助動詞，否定時直接在後面加 not，寫成 cannot 或 can’t，不需要再借用其他助動詞。',
           why: "can 的否定直接在後面加 not 寫成 cannot 或 can't，不用 don't can 這種形式。"
         },
         {
@@ -508,6 +713,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["That's right.", "How are you?", "You're welcome.", "I'm sorry."],
           answer: 2,
+          solve: "回應感謝用 You're welcome.（不客氣）。",
           why: "回應感謝用 You're welcome.（不客氣）。I'm sorry 是道歉，That's right 是表示同意，How are you 是問好。"
         },
         {
@@ -518,6 +724,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['getting', 'gets', 'gets to', 'is getting'],
           answer: 3,
+          solve: 'get 也是連綴動詞，表示「變得」，此句用現在進行式 is getting 表示天色漸暗的過程。',
           why: 'get 也是連綴動詞，表示「變得」，此句用現在進行式 is getting 表示天色漸暗的過程。gets 也文法正確但缺乏動態感，gets to 和 getting 都不完整。'
         },
         {
@@ -528,6 +735,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['No way!', "I don't know.", "That's too bad.", 'Sure!'],
           answer: 3,
+          solve: "I'd love to 是接受邀請的回答，所以 B 前半應該是肯定的 Sure!（當然好）。No way 是強烈拒絕，與 I'd love to 矛盾。",
           why: 'I\'d love to 是接受邀請的回答，所以 B 前半應該是肯定的 Sure!（當然好）。No way 是強烈拒絕，與 I\'d love to 矛盾。'
         }
       ]
@@ -546,6 +754,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['were', 'is', 'are', 'was'],
           answer: 0,
+          solve: 'The students 是複數，過去式用 were。',
           why: 'The students 是複數，過去式用 were。was 用於單數（I/he/she/it），are/is 是現在式。'
         },
         {
@@ -556,6 +765,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['visited', 'visitting', 'visit', 'visiting'],
           answer: 0,
+          solve: 'visit 是規則動詞，直接加 -ed 變成 visited。',
           why: 'visit 是規則動詞，直接加 -ed 變成 visited。visitting 是錯誤重複 t（因為 visit 字尾非短母音加單子音結構）。'
         },
         {
@@ -566,6 +776,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['going', 'went', 'goed', 'goes'],
           answer: 1,
+          solve: 'go 是不規則動詞，過去式是 went。',
           why: 'go 是不規則動詞，過去式是 went。goed 是誤用規則變化，goes 是第三人稱現在式。'
         },
         {
@@ -576,6 +787,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["didn't went", "didn't go", "doesn't go", "wasn't go"],
           answer: 1,
+          solve: "過去式否定：didn't + 動詞原形，所以是 didn't go。",
           why: "過去式否定：didn't + 動詞原形，所以是 didn't go。didn't went 是錯誤地保留了過去式。"
         },
         {
@@ -586,6 +798,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['Do', 'Does', 'Did', 'Were'],
           answer: 2,
+          solve: '問過去的一般動詞動作用 Did，後接主詞和動詞原形。',
           why: '問過去的一般動詞動作用 Did，後接主詞和動詞原形。Do/Does 是現在式，Were 是 be 動詞過去式問句。'
         },
         {
@@ -596,6 +809,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['tomorrow morning', 'next Friday', 'two days ago', 'right now'],
           answer: 2,
+          solve: 'two days ago（兩天前）是過去時間副詞。',
           why: 'two days ago（兩天前）是過去時間副詞。tomorrow 和 next Friday 是未來，right now 是現在。'
         },
         {
@@ -606,6 +820,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['I have seen a movie last Saturday.', 'I am seeing a movie last Saturday.', 'I see a movie last Saturday.', 'I saw a movie last Saturday.'],
           answer: 3,
+          solve: 'last Saturday 是明確的過去時間，要用過去簡單式 saw。現在完成式 have seen 不能與 last Saturday 連用。',
           why: 'last Saturday 是明確的過去時間，要用過去簡單式 saw。現在完成式 have seen 不能與 last Saturday 連用。'
         },
         {
@@ -616,6 +831,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["weren't", "isn't", "didn't be", "wasn't"],
           answer: 3,
+          solve: "He 是第三人稱單數，be 動詞過去式否定用 wasn't。",
           why: "He 是第三人稱單數，be 動詞過去式否定用 wasn't。weren't 用於複數，isn't 是現在式，didn't be 不合文法。"
         }
       ]
@@ -634,6 +850,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['were eating', 'are eating', 'eat', 'ate'],
           answer: 0,
+          solve: '描述過去某時間點正在進行的動作，用過去進行式 were eating（they 是複數）。',
           why: '描述過去某時間點正在進行的動作，用過去進行式 were eating（they 是複數）。ate 是過去簡單式，are eating 是現在進行式。'
         },
         {
@@ -644,6 +861,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['will', 'is will', 'wills', 'will to'],
           answer: 0,
+          solve: 'will 是助動詞，不加 -s，後接原形動詞，不加 to。will to 和 is will 都是錯誤用法。',
           why: 'will 是助動詞，不加 -s，後接原形動詞，不加 to。will to 和 is will 都是錯誤用法。'
         },
         {
@@ -654,6 +872,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['go to', 'are going to', 'going to', 'will going to'],
           answer: 1,
+          solve: 'be going to + 原形動詞表已計畫的未來，主詞 We 用 are going to。',
           why: 'be going to + 原形動詞表已計畫的未來，主詞 We 用 are going to。will going to 是錯誤地混用兩種未來式。'
         },
         {
@@ -664,6 +883,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["am not will", "won't", "willn't", "will not to"],
           answer: 1,
+          solve: "will 的否定是 will not，縮寫為 won't。",
           why: "will 的否定是 will not，縮寫為 won't。willn't 不是正確縮寫，will not to 多了 to，am not will 語序錯誤。"
         },
         {
@@ -674,6 +894,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['took', 'take', 'was taking', 'am taking'],
           answer: 2,
+          solve: 'while 子句描述「當時正在進行」的背景動作，用過去進行式 was taking。phone rang 是插入的瞬間動作，用過去簡單式。',
           why: 'while 子句描述「當時正在進行」的背景動作，用過去進行式 was taking。phone rang 是插入的瞬間動作，用過去簡單式。'
         },
         {
@@ -684,6 +905,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['Will', 'Does', 'Is', 'Was'],
           answer: 2,
+          solve: 'be going to 疑問句把 be 動詞移到句首，she 是第三人稱單數，用 Is。',
           why: 'be going to 疑問句把 be 動詞移到句首，she 是第三人稱單數，用 Is。Will 是另一種未來式問句，Does 是現在簡單式。'
         },
         {
@@ -694,6 +916,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["I helped you.", "I am helping you.", "I'm going to help you.", "I will help you."],
           answer: 3,
+          solve: '臨時決定（聽到需求後馬上回應）用 will。be going to 是事先計畫，此情境是即席回應，所以選 will。',
           why: '臨時決定（聽到需求後馬上回應）用 will。be going to 是事先計畫，此情境是即席回應，所以選 will。'
         },
         {
@@ -709,6 +932,7 @@ window.FZA_BANK['jh-english'] = {
             'When I arrive home, I will call you.'
           ],
           answer: 3,
+          solve: '時間副詞子句（When...）用現在簡單式代替未來式，主要子句用 will。When I will arrive 是常見的錯誤加了 will。',
           why: '時間副詞子句（When...）用現在簡單式代替未來式，主要子句用 will。When I will arrive 是常見的錯誤加了 will。'
         }
       ]
@@ -727,6 +951,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['but', 'or', 'so', 'and'],
           answer: 0,
+          solve: 'coffee 和 tea 是對比關係，用 but（但是）。',
           why: 'coffee 和 tea 是對比關係，用 but（但是）。and 是並列，or 是選擇，so 是結果，都不符合這裡的對比語意。'
         },
         {
@@ -737,6 +962,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['because', 'if', 'but', 'when'],
           answer: 0,
+          solve: 'because 引導原因，說明「為什麼缺席」。',
           why: 'because 引導原因，說明「為什麼缺席」。when 引導時間，if 引導條件，but 是對等連接詞表對比。'
         },
         {
@@ -747,6 +973,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['If', 'When', 'But', 'Because'],
           answer: 1,
+          solve: 'When 引導時間子句，表示「當我年輕的時候」。',
           why: 'When 引導時間子句，表示「當我年輕的時候」。Because 引導原因，If 引導條件，語意都不合。'
         },
         {
@@ -762,6 +989,7 @@ window.FZA_BANK['jh-english'] = {
             'If it rains tomorrow, we stay home.'
           ],
           answer: 1,
+          solve: 'if 條件子句用現在簡單式（rains）代替未來式，主要子句用 will。',
           why: 'if 條件子句用現在簡單式（rains）代替未來式，主要子句用 will。If it will rain 是把 will 誤放進 if 子句。'
         },
         {
@@ -772,6 +1000,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["isn't you", "are you", "aren't you", "you aren't"],
           answer: 2,
+          solve: "肯定句（You are...）後接否定附加問句 aren't you?。isn't 主詞應為 it 而非 you。",
           why: "肯定句（You are...）後接否定附加問句 aren't you?。are you 是肯定問尾，與規則不符。isn't 主詞應為 it 而非 you。"
         },
         {
@@ -782,6 +1011,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["does he", "has he", "did he", "didn't he"],
           answer: 2,
+          solve: "否定句（didn't）後接肯定附加問句 did he？。",
           why: "否定句（didn't）後接肯定附加問句 did he？。didn't he 是再次否定，does he 是現在式，has he 是完成式，都不對。"
         },
         {
@@ -792,6 +1022,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['because', 'but', 'or', 'so'],
           answer: 3,
+          solve: 'so 表示「因此」，前面是原因，後面是結果。',
           why: 'so 表示「因此」，前面是原因，後面是結果。because 引導的是原因子句，位置和語序不同。but 表對比，or 表選擇。'
         },
         {
@@ -802,6 +1033,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['so', 'and', 'but', 'or'],
           answer: 3,
+          solve: '「努力讀書，否則你會不及格」是警告語氣，用 or（否則）。',
           why: '「努力讀書，否則你會不及格」是警告語氣，用 or（否則）。and 是「並且」，語意變成「努力讀書，並且不及格」，不合邏輯。'
         }
       ]
@@ -820,6 +1052,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['taller', 'tallest', 'most tall', 'more tall'],
           answer: 0,
+          solve: '單音節形容詞加 -er，tall → taller。',
           why: '單音節形容詞加 -er，tall → taller。more tall 是長字的比較級用法，誤用在短字上。tallest 是最高級。'
         },
         {
@@ -830,6 +1063,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['more beautiful', 'most beautiful', 'beautifuller', 'beautifuler'],
           answer: 0,
+          solve: '三個音節以上的形容詞用 more + 原級，more beautiful。',
           why: '三個音節以上的形容詞用 more + 原級，more beautiful。beautifuler 是誤用短字規則。most beautiful 是最高級。'
         },
         {
@@ -840,6 +1074,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['the higher', 'the highest', 'highest', 'higher'],
           answer: 1,
+          solve: '最高級前面加定冠詞 the，所以是 the highest。',
           why: '最高級前面加定冠詞 the，所以是 the highest。higher 是比較級，不加 the 的 highest 也不完整。'
         },
         {
@@ -850,6 +1085,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['heavy as', 'as heavy as', 'as heavy than', 'more heavy as'],
           answer: 1,
+          solve: '原級比較的結構是 as + 形容詞 + as，不能用 than（那是比較級）。as heavy as 是正確形式。',
           why: '原級比較的結構是 as + 形容詞 + as，不能用 than（那是比較級）。as heavy as 是正確形式。'
         },
         {
@@ -860,6 +1096,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['gooder', 'more good', 'better', 'best'],
           answer: 2,
+          solve: 'good 的比較級與最高級是不規則變化：good → better → best，要整組背起來，不能套一般的 -er / more 規則。',
           why: 'good 是不規則變化，比較級是 better，不是 gooder 或 more good。best 是最高級。'
         },
         {
@@ -870,6 +1107,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['fast', 'more fast', 'faster', 'more faster'],
           answer: 2,
+          solve: 'fast 是單音節副詞，比較級加 -er，變成 faster。more faster 是雙重比較級錯誤。',
           why: 'fast 是單音節副詞，比較級加 -er，變成 faster。more fast 是誤用長字規則。more faster 是雙重比較級錯誤。'
         },
         {
@@ -880,6 +1118,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['at', 'for', 'of', 'in'],
           answer: 3,
+          solve: 'in his class 是最自然的說法。',
           why: "in 用於地點或組織（in his class），of 用於一群人（of all the students）。in his class 是最自然的說法。"
         },
         {
@@ -895,6 +1134,7 @@ window.FZA_BANK['jh-english'] = {
             'Tom is not as tall as Jerry.'
           ],
           answer: 3,
+          solve: 'Tom is shorter than Jerry. → Tom is not as tall as Jerry.（Tom 不如 Jerry 高）兩者等義。',
           why: 'Tom is shorter than Jerry. → Tom is not as tall as Jerry.（Tom 不如 Jerry 高）兩者等義。選 A 是把兩人關係顛倒了。'
         }
       ]
@@ -913,6 +1153,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['Swimming is good exercise.', 'To swimming is good exercise.', 'Swims is good exercise.', 'Swim is good exercise.'],
           answer: 0,
+          solve: '動名詞（V-ing）可以當主詞，Swimming is good exercise 文法正確。Swim 是動詞原形，不能直接當主詞。',
           why: '動名詞（V-ing）可以當主詞，Swimming is good exercise 文法正確。Swim 是動詞原形，不能直接當主詞。'
         },
         {
@@ -923,6 +1164,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['to be', 'being', 'is', 'be'],
           answer: 0,
+          solve: 'want 後面接不定詞 to + 原形動詞，所以是 to be。',
           why: 'want 後面接不定詞 to + 原形動詞，所以是 to be。want being 是錯誤，want 不接動名詞。'
         },
         {
@@ -933,6 +1175,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['listened', 'listening', 'to listen', 'listen'],
           answer: 1,
+          solve: 'enjoy 後面只能接動名詞（V-ing），所以是 listening。finish 和 avoid 也是同類動詞。',
           why: 'enjoy 後面只能接動名詞（V-ing），所以是 listening。enjoy to listen 是常見的錯誤。finish 和 avoid 也是同類動詞。'
         },
         {
@@ -943,6 +1186,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['eats', 'eat', 'ate', 'to eat'],
           answer: 1,
+          solve: '感官動詞 see + 受詞 + 原形動詞（或 V-ing），所以用 eat（原形）。to eat 是不定詞，感官動詞後不用。',
           why: '感官動詞 see + 受詞 + 原形動詞（或 V-ing），所以用 eat（原形）。to eat 是不定詞，感官動詞後不用。eats 是第三人稱現在式，也不對。'
         },
         {
@@ -953,6 +1197,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['rewrote', 'rewriting', 'rewrite', 'to rewrite'],
           answer: 2,
+          solve: '使役動詞 make + 受詞 + 原形動詞，所以是 rewrite。to rewrite 是不定詞，make 後不用。',
           why: '使役動詞 make + 受詞 + 原形動詞，所以是 rewrite。to rewrite 是不定詞，make 後不用。rewriting 缺少助動詞。'
         },
         {
@@ -963,6 +1208,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["My mom lets me to stay up late.", "My mom lets me staying up late.", "My mom lets me stay up late.", "My mom let me to stay up late."],
           answer: 2,
+          solve: 'let + 受詞 + 原形動詞（不加 to），My mom lets me stay up late 文法正確。',
           why: 'let + 受詞 + 原形動詞（不加 to），My mom lets me stay up late 文法正確。lets me to stay 多了 to 是常見錯誤。'
         },
         {
@@ -978,6 +1224,7 @@ window.FZA_BANK['jh-english'] = {
             'He started to sing. / He started singing.'
           ],
           answer: 3,
+          solve: 'start 後接動名詞或不定詞意思相同。stop to smoke（停下來去抽菸）與 stop smoking（戒菸）意思不同，remember 也是如此。',
           why: 'start 後接動名詞或不定詞意思相同。stop to smoke（停下來去抽菸）與 stop smoking（戒菸）意思不同，remember 也是如此。'
         },
         {
@@ -993,6 +1240,7 @@ window.FZA_BANK['jh-english'] = {
             'She helped me carry the box.'
           ],
           answer: 3,
+          solve: 'help + 受詞 + 原形動詞（或 to + 原形），所以是 help me carry。carries 加了 -s，carried 是過去式，carrying 缺少 to。',
           why: 'help + 受詞 + 原形動詞（或 to + 原形），所以是 help me carry。carries 加了 -s，carried 是過去式，carrying 缺少 to。'
         }
       ]
@@ -1016,6 +1264,7 @@ window.FZA_BANK['jh-english'] = {
             'My dad gave a gift for me.'
           ],
           answer: 0,
+          solve: 'give 的改寫：give + 人 + 物 → give + 物 + to + 人。介系詞用 to（不是 for）。gave a gift for me 是 buy/make 類的用法。',
           why: 'give 的改寫：give + 人 + 物 → give + 物 + to + 人。介系詞用 to（不是 for）。gave a gift for me 是 buy/make 類的用法。'
         },
         {
@@ -1026,6 +1275,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['for', 'of', 'at', 'to'],
           answer: 0,
+          solve: '授與動詞改寫時，介系詞要看動詞屬於哪一類：give、send、teach 這類用 to；make、buy、cook、bake 這類用 for。',
           why: 'make 類（make, buy, cook, bake）的授與動詞改寫用 for，不是 to。give/send/teach 類才用 to。'
         },
         {
@@ -1036,6 +1286,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['sadness', 'sad', 'to be sad', 'sadly'],
           answer: 1,
+          solve: 'make + 受詞 + 形容詞（受詞補語），用 sad 形容 everyone 的狀態。sadly 是副詞，sadness 是名詞，to be sad 在此句型不用。',
           why: 'make + 受詞 + 形容詞（受詞補語），用 sad 形容 everyone 的狀態。sadly 是副詞，sadness 是名詞，to be sad 在此句型不用。'
         },
         {
@@ -1046,6 +1297,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['is Biscuit', 'Biscuit', 'to Biscuit', 'as Biscuit'],
           answer: 1,
+          solve: 'call + 受詞 + 名詞（受詞補語），直接接名詞 Biscuit，不加 as 或 is。call as 是中文思考的直譯錯誤。',
           why: 'call + 受詞 + 名詞（受詞補語），直接接名詞 Biscuit，不加 as 或 is。call as 是中文思考的直譯錯誤。'
         },
         {
@@ -1056,6 +1308,7 @@ window.FZA_BANK['jh-english'] = {
           figure: 'Leo gets up at six every morning. He jogs for thirty minutes,\nthen eats a healthy breakfast. At school, he always drinks water\ninstead of soda. He also goes to bed before ten every night.',
           options: ['Leo 每天的上學路程', 'Leo 的學校生活', 'Leo 的健康生活習慣', 'Leo 為什麼喜歡跑步'],
           answer: 2,
+          solve: '文章描述 Leo 的運動、飲食和睡眠，全都和健康習慣有關，主旨是「健康的生活習慣」。',
           why: '文章描述 Leo 的運動、飲食和睡眠，全都和健康習慣有關，主旨是「健康的生活習慣」。選 A 範圍太窄，只提到學校。'
         },
         {
@@ -1066,6 +1319,7 @@ window.FZA_BANK['jh-english'] = {
           figure: 'Amy loves music. Last month, she signed up for a guitar class\nat the community center. She practices every weekend and hopes\nto play in the school concert.',
           options: ['舞蹈課', '鋼琴課', '吉他課', '合唱團'],
           answer: 2,
+          solve: '文章明確說 she signed up for a guitar class，所以是吉他課。music 是她的愛好，不是她選的活動名稱。',
           why: '文章明確說 she signed up for a guitar class，所以是吉他課。music 是她的愛好，不是她選的活動名稱。'
         },
         {
@@ -1081,6 +1335,7 @@ window.FZA_BANK['jh-english'] = {
             'My uncle taught how to ride a horse to me.'
           ],
           answer: 3,
+          solve: 'teach 是授與動詞，改成「teach + 物 + to + 人」，用 to me 而不是 for me。teach 的直接受詞（how to ride）移到後面，間接受詞加 to。',
           why: 'teach 是授與動詞，改成「teach + 物 + to + 人」，用 to me 而不是 for me。teach 的直接受詞（how to ride）移到後面，間接受詞加 to。'
         },
         {
@@ -1091,6 +1346,7 @@ window.FZA_BANK['jh-english'] = {
           figure: 'Jake ordered a sandwich and a coffee at the counter.\nHe found a table by the window and opened his laptop.\nHe sipped his coffee while reading a long email.',
           options: ['Jake 在辦公室', 'Jake 在學校餐廳', 'Jake 在圖書館', 'Jake 在咖啡廳'],
           answer: 3,
+          solve: '從 ordered at the counter（在櫃台點餐）、coffee、laptop 和 email 等線索，最合理的推論是 Jake 在咖啡廳工作。圖書館通常不賣食物飲料。',
           why: '從 ordered at the counter（在櫃台點餐）、coffee、laptop 和 email 等線索，最合理的推論是 Jake 在咖啡廳工作。圖書館通常不賣食物飲料。'
         }
       ]
@@ -1109,6 +1365,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['has seen', 'is seeing', 'see', 'saw'],
           answer: 0,
+          solve: '現在完成式 = have/has + 過去分詞，see → seen，第三人稱單數用 has seen。',
           why: '現在完成式 = have/has + 過去分詞，see → seen，第三人稱單數用 has seen。saw 是過去簡單式，不強調「到現在為止」的累積。'
         },
         {
@@ -1119,6 +1376,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['since', 'in', 'during', 'for'],
           answer: 0,
+          solve: '2015 是時間點，所以用 since。',
           why: "since 後接起點（2015 是起點年份），for 後接時間長度（如 for ten years）。2015 是時間點，所以用 since。"
         },
         {
@@ -1129,6 +1387,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['lost', 'have lost', 'am losing', 'lose'],
           answer: 1,
+          solve: '結果延續到現在（現在還找不到），用現在完成式 have lost。lost 是過去式，強調過去動作，but 不強調現在結果。',
           why: '結果延續到現在（現在還找不到），用現在完成式 have lost。lost 是過去式，強調過去動作，but 不強調現在結果。'
         },
         {
@@ -1139,6 +1398,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ["hasn't finish", "hasn't finished", "haven't finished", "didn't finish"],
           answer: 1,
+          solve: "He 是第三人稱單數，完成式否定用 hasn't + 過去分詞 finished。",
           why: "He 是第三人稱單數，完成式否定用 hasn't + 過去分詞 finished。hasn't finish 漏了過去分詞的變化，haven't finished 人稱錯誤。"
         },
         {
@@ -1149,6 +1409,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['Yes, I am.', 'Yes, I had.', 'Yes, I have.', 'Yes, I did.'],
           answer: 2,
+          solve: 'Have you...? 的回答用 have：Yes, I have.。did 是過去式問句的回答，had 是過去完成式。',
           why: 'Have you...? 的回答用 have：Yes, I have.。did 是過去式問句的回答，had 是過去完成式。'
         },
         {
@@ -1159,6 +1420,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['in', 'since', 'for', 'during'],
           answer: 2,
+          solve: 'ten years 是一段時間（時間長度），用 for。',
           why: 'ten years 是一段時間（時間長度），用 for。since 接時間起點，不能直接接時間長度 ten years。'
         },
         {
@@ -1169,6 +1431,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['writing', 'write', 'wrote', 'written'],
           answer: 3,
+          solve: '現在完成式的結構是 have / has + 過去分詞。write 的三態是 write – wrote – written，要挑的是過去分詞那一個。',
           why: 'write 的過去分詞是 written，用於現在完成式 have written。wrote 是過去式，不是過去分詞。'
         },
         {
@@ -1179,6 +1442,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['just', 'yet', 'already', 'ever'],
           answer: 3,
+          solve: 'ever（曾經）用於疑問句，放在動詞前。',
           why: 'ever（曾經）用於疑問句，放在動詞前。yet 用於否定句或問句末尾，already 用於肯定句，just 也用於肯定句。'
         }
       ]
@@ -1197,6 +1461,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['is spoken', 'is speaking', 'spoke', 'speaks'],
           answer: 0,
+          solve: '被動語態 = be + 過去分詞，speak → spoken，現在式用 is spoken。',
           why: '被動語態 = be + 過去分詞，speak → spoken，現在式用 is spoken。speaks 是主動式，is speaking 是進行式。'
         },
         {
@@ -1212,6 +1477,7 @@ window.FZA_BANK['jh-english'] = {
             'The chef was cooked the meal.'
           ],
           answer: 0,
+          solve: '主動句過去式 cooked → 被動句 was cooked（過去式被動）。is cooked 是現在式被動，時態不符。The meal cooked 缺少 be 動詞。',
           why: '主動句過去式 cooked → 被動句 was cooked（過去式被動）。is cooked 是現在式被動，時態不符。The meal cooked 缺少 be 動詞。'
         },
         {
@@ -1227,6 +1493,7 @@ window.FZA_BANK['jh-english'] = {
             'The window broke by someone.'
           ],
           answer: 1,
+          solve: '不知道行為者或行為者不重要時，省略 by + 人，直接說 The window was broken 最自然。by someone 雖然文法正確，但不如省略自然。',
           why: '不知道行為者或行為者不重要時，省略 by + 人，直接說 The window was broken 最自然。by someone 雖然文法正確，但不如省略自然。'
         },
         {
@@ -1237,6 +1504,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['will build', 'will be built', 'will be build', 'is built'],
           answer: 1,
+          solve: '未來式被動 = will be + 過去分詞，build → built，所以是 will be built。',
           why: '未來式被動 = will be + 過去分詞，build → built，所以是 will be built。will build 是主動式，will be build 過去分詞錯誤。'
         },
         {
@@ -1247,6 +1515,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['wrote', 'was written', 'were written', 'are written'],
           answer: 2,
+          solve: 'These songs 是複數，過去式被動用 were written。',
           why: 'These songs 是複數，過去式被動用 were written。was written 是單數，are written 是現在式，wrote 是主動式。'
         },
         {
@@ -1262,6 +1531,7 @@ window.FZA_BANK['jh-english'] = {
             'The letter was wrote by Kevin.'
           ],
           answer: 2,
+          solve: '被動語態中 be 後接過去分詞，write → written。write 是原形，writing 是現在分詞，wrote 是過去式，全部錯誤。',
           why: '被動語態中 be 後接過去分詞，write → written。write 是原形，writing 是現在分詞，wrote 是過去式，全部錯誤。'
         },
         {
@@ -1272,6 +1542,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['have been repaired', 'was repaired', 'has repaired', 'has been repaired'],
           answer: 3,
+          solve: '完成式被動 = have/has been + 過去分詞。The road 是單數，用 has been repaired。',
           why: '完成式被動 = have/has been + 過去分詞。The road 是單數，用 has been repaired。has repaired 是主動完成式，was repaired 是過去式被動。'
         },
         {
@@ -1282,6 +1553,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['Is', 'Has', 'Did', 'Was'],
           answer: 3,
+          solve: '被動句的疑問句把 be 動詞移到句首，photo 是單數且為過去式，用 Was。',
           why: '被動句的疑問句把 be 動詞移到句首，photo 是單數且為過去式，用 Was。Did 是主動式問句用的。'
         }
       ]
@@ -1300,6 +1572,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['who', 'whom', 'whose', 'which'],
           answer: 0,
+          solve: '先行詞 girl 是人，關係子句中是主詞，用 who。',
           why: '先行詞 girl 是人，關係子句中是主詞，用 who。which 修飾物，whom 是受格，whose 是所有格。'
         },
         {
@@ -1310,6 +1583,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['which', 'whom', 'who', 'that'],
           answer: 0,
+          solve: '關係代名詞要看先行詞是人還是物、在子句裡當主詞還是受詞。先行詞是物、在子句裡當主詞時用 which 或 that。',
           why: '先行詞 book 是物，關係子句中當主詞，用 which（也可用 that）。who 只修飾人，whom 是受格。'
         },
         {
@@ -1325,6 +1599,7 @@ window.FZA_BANK['jh-english'] = {
             'The dog which name is Max is very smart.'
           ],
           answer: 1,
+          solve: 'that 可以修飾物（the dog），關係子句中當主詞 that runs fast 文法正確。whom 只用於人，且是受格。',
           why: 'that 可以修飾物（the dog），關係子句中當主詞 that runs fast 文法正確。whom 只用於人，且是受格。'
         },
         {
@@ -1335,6 +1610,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['which', 'whom', 'whose', 'who'],
           answer: 1,
+          solve: '先行詞 teacher 是人，且在關係子句中是動詞 respect 的受詞，用 whom（受格）。',
           why: '先行詞 teacher 是人，且在關係子句中是動詞 respect 的受詞，用 whom（受格）。who 是主格，which 修飾物。'
         },
         {
@@ -1345,6 +1621,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['which', 'whom', 'whose', 'who'],
           answer: 2,
+          solve: 'whose 是所有格，表示「whose father = 他的父親」。',
           why: "whose 是所有格，表示「whose father = 他的父親」。who 是主格，which 修飾物，whom 是受格，都不能修飾後面的 father。"
         },
         {
@@ -1360,6 +1637,7 @@ window.FZA_BANK['jh-english'] = {
             'The woman is my aunt who is wearing a red hat.'
           ],
           answer: 2,
+          solve: '關係子句緊接在先行詞 the woman 後，用 who 修飾人，The woman who is wearing a red hat is my aunt 語序正確。',
           why: '關係子句緊接在先行詞 the woman 後，用 who 修飾人，The woman who is wearing a red hat is my aunt 語序正確。'
         },
         {
@@ -1375,6 +1653,7 @@ window.FZA_BANK['jh-english'] = {
             'The book I borrowed was interesting.'
           ],
           answer: 3,
+          solve: '作受詞的關係代名詞 which 可以省略，The book I borrowed 文法正確。省略後動詞 borrowed 要保留，不能直接說 The book borrowed。',
           why: '作受詞的關係代名詞 which 可以省略，The book I borrowed 文法正確。省略後動詞 borrowed 要保留，不能直接說 The book borrowed。'
         },
         {
@@ -1390,6 +1669,7 @@ window.FZA_BANK['jh-english'] = {
             'The students who take the exam are nervous.'
           ],
           answer: 3,
+          solve: '先行詞 students 是複數，關係子句中動詞要用複數 take（不加 -s）。',
           why: '先行詞 students 是複數，關係子句中動詞要用複數 take（不加 -s）。The students who takes 是關係子句動詞沒配合先行詞的常見錯誤。'
         }
       ]
@@ -1413,6 +1693,7 @@ window.FZA_BANK['jh-english'] = {
             'where does she live'
           ],
           answer: 0,
+          solve: '間接問句用直述句語序（主詞＋動詞），where she lives。',
           why: '間接問句用直述句語序（主詞＋動詞），where she lives。where does she live 是直接問句語序，不能放在 I don\'t know 後面。'
         },
         {
@@ -1423,6 +1704,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['that', 'which', 'if', 'what'],
           answer: 0,
+          solve: 'believe 後接名詞子句，用 that 引導，I believe that he is telling the truth。',
           why: 'believe 後接名詞子句，用 that 引導，I believe that he is telling the truth。what 是疑問詞，which 是關係代名詞，不適合引導名詞子句。'
         },
         {
@@ -1438,6 +1720,7 @@ window.FZA_BANK['jh-english'] = {
             'that she is happy.'
           ],
           answer: 1,
+          solve: '間接引述：人稱 I → she，時態 am → was（過去式退一格）。',
           why: '間接引述：人稱 I → she，時態 am → was（過去式退一格）。保留 I 或 am 是未做正確轉換的常見錯誤。'
         },
         {
@@ -1453,6 +1736,7 @@ window.FZA_BANK['jh-english'] = {
             'if am I hungry.'
           ],
           answer: 1,
+          solve: 'yes/no 問句改間接問句用 if/whether，語序改為直述句（I was hungry），時態退一格（am → was）。if was I 語序錯誤。',
           why: 'yes/no 問句改間接問句用 if/whether，語序改為直述句（I was hungry），時態退一格（am → was）。if was I 語序錯誤。'
         },
         {
@@ -1468,6 +1752,7 @@ window.FZA_BANK['jh-english'] = {
             'what I want.'
           ],
           answer: 2,
+          solve: '間接問句保留 what，語序改為直述（I wanted），時態退一格（want → wanted）。',
           why: '間接問句保留 what，語序改為直述（I wanted），時態退一格（want → wanted）。what do I want 仍是問句語序。'
         },
         {
@@ -1483,6 +1768,7 @@ window.FZA_BANK['jh-english'] = {
             'that he would come tomorrow.'
           ],
           answer: 2,
+          solve: '間接引述：will → would（時態退格），tomorrow → the next day（時間詞改變）。would come tomorrow 時間詞未改，will come 時態未退。',
           why: "間接引述：will → would（時態退格），tomorrow → the next day（時間詞改變）。would come tomorrow 時間詞未改，will come 時態未退。"
         },
         {
@@ -1498,6 +1784,7 @@ window.FZA_BANK['jh-english'] = {
             'I wonder if she will come.'
           ],
           answer: 3,
+          solve: 'wonder 後接間接問句，yes/no 問題用 if/whether。I wonder if she will come 文法正確。',
           why: 'wonder 後接間接問句，yes/no 問題用 if/whether。I wonder if she will come 文法正確。I wonder will she come 語序錯誤。'
         },
         {
@@ -1513,6 +1800,7 @@ window.FZA_BANK['jh-english'] = {
             'that she loves cooking.'
           ],
           answer: 3,
+          solve: '主要子句 says 是現在式，不需要時態退格，she loves cooking 保持現在式。',
           why: '主要子句 says 是現在式，不需要時態退格，she loves cooking 保持現在式。she loved 是誤以為要退格。'
         }
       ]
@@ -1531,6 +1819,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['crying', 'cries', 'cried', 'cry'],
           answer: 0,
+          solve: '嬰兒在哭是主動進行，用現在分詞 crying 修飾名詞。',
           why: '嬰兒在哭是主動進行，用現在分詞 crying 修飾名詞。cried 是過去分詞（被動意義），不適合此處。'
         },
         {
@@ -1541,6 +1830,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['fallen', 'falls', 'falling', 'fall'],
           answer: 0,
+          solve: '落葉是「已落下的」（被動完成），用過去分詞 fallen。',
           why: '落葉是「已落下的」（被動完成），用過去分詞 fallen。falling leaves 是「正在飄落的葉子」，語意不同。'
         },
         {
@@ -1551,6 +1841,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['was', 'were', 'will be', 'am'],
           answer: 1,
+          solve: '與現在事實相反的假設語氣，if 子句用過去式，be 動詞一律用 were（不論人稱）。',
           why: '與現在事實相反的假設語氣，if 子句用過去式，be 動詞一律用 were（不論人稱）。am 是現在式，was 雖也有人用，但正式文法要求 were。'
         },
         {
@@ -1561,6 +1852,7 @@ window.FZA_BANK['jh-english'] = {
           figure: '',
           options: ['will', 'would', 'can', 'should'],
           answer: 1,
+          solve: '與現在事實相反的假設語氣，主要子句用 would/could + 原形動詞。',
           why: '與現在事實相反的假設語氣，主要子句用 would/could + 原形動詞。will 是真實條件句的用法，不用於假設語氣。'
         },
         {
@@ -1576,6 +1868,7 @@ window.FZA_BANK['jh-english'] = {
             'She tired, went to bed early.'
           ],
           answer: 2,
+          solve: '副詞子句 Because she was tired 簡化：去掉 Because，主詞與主句相同去掉，was tired → Being tired。Tiring 是主動意義（令人疲倦的），意思不同。',
           why: "副詞子句 Because she was tired 簡化：去掉 Because，主詞與主句相同去掉，was tired → Being tired。Tiring 是主動意義（令人疲倦的），意思不同。"
         },
         {
@@ -1591,6 +1884,7 @@ window.FZA_BANK['jh-english'] = {
             'It is window that Tom broke yesterday.'
           ],
           answer: 2,
+          solve: '強調主詞 Tom 用 It was Tom that...，時態配合原句（過去式用 was）。',
           why: '強調主詞 Tom 用 It was Tom that...，時態配合原句（過去式用 was）。選 B 是強調受詞 window，但 is 時態錯誤。'
         },
         {
@@ -1606,6 +1900,7 @@ window.FZA_BANK['jh-english'] = {
             'Never have I seen such a beautiful sunset.'
           ],
           answer: 3,
+          solve: '否定副詞 Never 移至句首時，助動詞 have 要移到主詞 I 前面（倒裝）：Never have I seen...。Never I have seen 是未倒裝的錯誤。',
           why: "否定副詞 Never 移至句首時，助動詞 have 要移到主詞 I 前面（倒裝）：Never have I seen...。Never I have seen 是未倒裝的錯誤。"
         },
         {
@@ -1621,6 +1916,7 @@ window.FZA_BANK['jh-english'] = {
             'What a beautiful day it is!'
           ],
           answer: 3,
+          solve: 'What + a/an + 形容詞 + 可數單數名詞 + 主詞 + 動詞。day 是單數可數名詞，要加 a。How 後接形容詞不加 a/an + 名詞。',
           why: 'What + a/an + 形容詞 + 可數單數名詞 + 主詞 + 動詞。day 是單數可數名詞，要加 a。How 後接形容詞不加 a/an + 名詞。'
         }
       ]
@@ -1639,6 +1935,7 @@ window.FZA_BANK['jh-english'] = {
           figure: 'Green Tea Garden is a small café in the old part of the city.\nIt ① for over twenty years, and it still attracts many visitors.\nThe owner, Mr. Lin, started the café when he was young.',
           options: ['has been open', 'will open', 'opens', 'opened'],
           answer: 0,
+          solve: '結合 for over twenty years（時間長度）和「至今仍吸引訪客」，表示從過去持續到現在，要用現在完成式 has been open。',
           why: '結合 for over twenty years（時間長度）和「至今仍吸引訪客」，表示從過去持續到現在，要用現在完成式 has been open。opened 是過去式，不強調延續。'
         },
         {
@@ -1649,6 +1946,7 @@ window.FZA_BANK['jh-english'] = {
           figure: 'Most students enjoy summer vacation. ② , some students\nfind it hard to stay away from school activities.\nThey miss their friends and clubs.',
           options: ['However', 'In addition', 'As a result', 'Therefore'],
           answer: 0,
+          solve: '前句說大多數學生喜歡暑假，後句說有些學生反而覺得不好，是轉折關係，用 However（然而）。',
           why: '前句說大多數學生喜歡暑假，後句說有些學生反而覺得不好，是轉折關係，用 However（然而）。Therefore 和 As a result 表結果，與語意不符。'
         },
         {
@@ -1659,6 +1957,7 @@ window.FZA_BANK['jh-english'] = {
           figure: 'Plastic waste is a serious problem. Each year, millions of tons\nof plastic end up in the ocean, harming sea animals.\nMany countries have banned single-use plastic bags.\nExperts say that everyone should do their part—\nreuse bottles, say no to straws, and recycle.',
           options: ['如何回收塑膠瓶', '塑膠污染與每個人的責任', '政府如何訂定環保法規', '海洋生物的種類'],
           answer: 1,
+          solve: '文章涵蓋塑膠污染的問題、政府行動和個人責任，主旨是「塑膠污染與每個人的責任」。只提到 ban bags 是細節，不是全文主旨。',
           why: '文章涵蓋塑膠污染的問題、政府行動和個人責任，主旨是「塑膠污染與每個人的責任」。只提到 ban bags 是細節，不是全文主旨。'
         },
         {
@@ -1669,6 +1968,7 @@ window.FZA_BANK['jh-english'] = {
           figure: "Amy's Coffee House is open every day from 7 a.m. to 9 p.m.\nOn weekends, it gets especially busy because Amy offers\na special brunch menu with homemade bread and local fruit.\nRegular customers say it's the best place to relax in town.",
           options: ['因為價格比較便宜', '因為有特別早午餐菜單', '因為只在周末開門', '因為有知名咖啡師'],
           answer: 1,
+          solve: '文章明確說明 because Amy offers a special brunch menu，所以周末特別忙是因為有特別早午餐菜單。',
           why: "文章明確說明 because Amy offers a special brunch menu，所以周末特別忙是因為有特別早午餐菜單。"
         },
         {
@@ -1679,6 +1979,7 @@ window.FZA_BANK['jh-english'] = {
           figure: 'David practiced the piano for three hours every day.\nHe entered a school competition and won first place.\nHis teacher said he had natural talent, but hard work\nwas what really made the difference.',
           options: ['David 不喜歡彈鋼琴', 'David 的成功主要靠天賦', "David 的努力練習是成功的關鍵", 'David 的老師幫他贏得比賽'],
           answer: 2,
+          solve: '老師說 hard work was what really made the difference，推論 David 的努力是成功關鍵。',
           why: '老師說 hard work was what really made the difference，推論 David 的努力是成功關鍵。選 B 與文意相反（老師強調的是努力而非天賦）。'
         },
         {
@@ -1694,6 +1995,7 @@ window.FZA_BANK['jh-english'] = {
             'On the other hand, the cafeteria is noisy.'
           ],
           answer: 2,
+          solve: '空格前說圖書館好，後說學生喜歡去，空格應填正面補充說明。In addition, the staff are always ready to help 是進一步說明圖書館的優點，最能使文意連貫。',
           why: '空格前說圖書館好，後說學生喜歡去，空格應填正面補充說明。In addition, the staff are always ready to help 是進一步說明圖書館的優點，最能使文意連貫。'
         },
         {
@@ -1704,6 +2006,7 @@ window.FZA_BANK['jh-english'] = {
           figure: 'Mark is very good ③ cooking. He learned it\nfrom his grandmother when he was ten years old.\nNow, he cooks dinner for his family every Sunday.',
           options: ['on', 'for', 'in', 'at'],
           answer: 3,
+          solve: 'be good at + 名詞/動名詞，表示「擅長...」。',
           why: 'be good at + 名詞/動名詞，表示「擅長...」。good in 和 good on 不是固定搭配，good for 是「對...有好處」意思不同。'
         },
         {
@@ -1714,6 +2017,7 @@ window.FZA_BANK['jh-english'] = {
           figure: "Smartphones are powerful tools. They help us stay connected\nand find information quickly. However, spending too much time\non screens can hurt our eyes and reduce face-to-face communication.\nBalancing screen time with outdoor activities is key.",
           options: ['認為手機比課本更重要', '完全反對年輕人使用手機', '認為手機沒有任何缺點', '認為應該平衡使用手機的時間'],
           answer: 3,
+          solve: '作者提到手機的優點，也提到缺點，最後說 balancing is key，態度是「應平衡使用」。作者並非完全反對，也沒有說沒缺點。',
           why: '作者提到手機的優點，也提到缺點，最後說 balancing is key，態度是「應平衡使用」。作者並非完全反對，也沒有說沒缺點。'
         }
       ]
