@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>夫子一對一｜入班檢測</title>
+<link rel="icon" href="assets/img/fuzi-logo.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/fuzi-icon-180.png">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <img class="topbar__logo" src="assets/img/fuzi-logo.png" alt="夫子一對一">
+    <span>夫子<b>一對一</b></span>
+  </div>
+  <div class="topbar__spacer"></div>
+  <button class="btn btn--sm btn--ghost" id="btn-export">匯出紀錄</button>
+</header>
+
+<main class="wrap wrap--narrow stack">
+
+  <div class="hero">
+    <img class="hero__logo" src="assets/img/fuzi-logo.png" alt="">
+    <h1 class="hero__title">入學<b>檢測</b></h1>
+    <p class="hero__sub">兩份檢測，大約 20 分鐘：先認識孩子的個性，再看看各科目前學到哪裡。<br>檢測結束會產出一份報告，交給接下來帶他的老師。</p>
+  </div>
+
+  <div class="steps" id="steps"></div>
+
+  <div class="card">
+    <div class="card__head">
+      <span class="card__step">1</span>
+      <div>
+        <div class="card__title">先填一下孩子的基本資料</div>
+        <div class="card__note">只有姓名與年級是必填，其他空著也可以開始</div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="row" style="align-items:flex-end;gap:14px;">
+        <div class="field" style="flex:1;min-width:180px;">
+          <label for="f-name">孩子姓名</label>
+          <input id="f-name" type="text" autocomplete="off" placeholder="王小明">
+        </div>
+        <div class="field" style="flex:1;min-width:180px;">
+          <label for="f-school">就讀學校</label>
+          <input id="f-school" type="text" autocomplete="off" placeholder="○○國中">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>目前年級</label>
+        <div class="pickgrid" id="grade-list"></div>
+      </div>
+
+      <div class="row" style="align-items:flex-end;gap:14px;">
+        <div class="field" style="flex:1;min-width:180px;">
+          <label for="f-guardian">家長稱呼</label>
+          <input id="f-guardian" type="text" autocomplete="off" placeholder="王媽媽">
+        </div>
+        <div class="field" style="flex:1;min-width:180px;">
+          <label for="f-contact">聯絡方式</label>
+          <input id="f-contact" type="text" autocomplete="off" placeholder="手機或 LINE">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-note">櫃台備註（選填）</label>
+        <input id="f-note" type="text" autocomplete="off" placeholder="例如：想加強數學、朋友介紹來的">
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="recent-card" hidden>
+    <div class="card__head">
+      <span class="card__step">＋</span>
+      <div>
+        <div class="card__title">或接續還沒做完的檢測</div>
+        <div class="card__note">這台平板上最近的紀錄，點一下就接著做</div>
+      </div>
+    </div>
+    <div id="recent-list"></div>
+  </div>
+
+</main>
+
+<div class="dock">
+  <div class="dock__info" id="dock-info">填好姓名與年級就可以開始</div>
+  <div class="dock__spacer"></div>
+  <button class="btn btn--lg btn--red" id="btn-start">開始個性檢測 →</button>
+</div>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/bank/index.js"></script>
+<script src="assets/js/bank/jh-chinese.js"></script>
+<script src="assets/js/bank/jh-english.js"></script>
+<script src="assets/js/bank/jh-math.js"></script>
+<script src="assets/js/bank/jh-science.js"></script>
+<script src="assets/js/bank/jh-history.js"></script>
+<script src="assets/js/bank/jh-geography.js"></script>
+<script src="assets/js/bank/jh-civics.js"></script>
+<script src="assets/js/page-index.js"></script>
+</body>
+</html>
